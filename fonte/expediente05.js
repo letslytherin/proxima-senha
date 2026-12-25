@@ -76,10 +76,11 @@ async j=>{
  await j.lugar('agencia','tarde','14:40',{seco:true});equipe(j);
  j.poe('eu',2.6,6.35,0,{senta:1});j.poe('damiao',2.6,8.25,180,{senta:1});j.poe('cema',7.6,9.4,-110);j.poe('cl2',14.6,11.65,180,{senta:1});j.painel('037','Mesa 1');
  await j.titulo('14:40','Faltam duas','A proposta está na tela');
- await j.narra('A proposta de Damião está pronta. Com ela, faltam duas para a meta. Alguém da regional está ao telefone, no viva-voz.');
- await j.narra('“Diga que o empréstimo só sai com o seguro de vida junto. Já conta como mais uma.”');
+ await j.narra('A proposta de Damião está pronta. Com ela, faltam duas para a meta. O telefone toca.');
+ await j.toca('eu',{nome:'Regional',viva:true,txt:'Você está com o contrato na outra mão. Vai no viva-voz.'});
+ await j.voz('Faltam duas aí, não é? Diga que o empréstimo só sai com o seguro de vida junto. Já conta como mais uma.');
  await j.fala('cema','Eu não ouvi isso. Ou melhor: ouvi, anotei a hora e quero saber o que {nome} acha.');
- await j.q('e5q6',{ok:async()=>{await j.narra('A voz do telefone fala de sinal ruim e desliga.');await j.fala('cema','Vou registrar. Não contra uma pessoa. Contra a frase.');},x:async()=>{await j.fala('cema','Não. Isso tem nome, e está no Código do Consumidor.');await j.narra('Damião olha de um para o outro, com a caneta no ar.');}},{marca:'casada',ef:{0:{cfm:-7,conf:-5},2:{cfm:-7,conf:-5},4:{cfm:-7,conf:-5}},dOk:'Não aceitei vender seguro junto com o empréstimo.',dX:'Vacilei diante de uma venda casada. Cema segurou.'});
+ await j.q('e5q6',{ok:async()=>{await j.voz('Alô? Está cortando. O sinal aqui é péssimo. Depois a gente conversa.');j.desliga();await j.fala('cema','Vou registrar. Não contra uma pessoa. Contra a frase.');},x:async()=>{await j.fala('cema','Não. Isso tem nome, e está no Código do Consumidor.');await j.voz('Quem está falando aí? Alô? Está cortando.');j.desliga();await j.narra('Damião olha de um para o outro, com a caneta no ar.');}},{marca:'casada',ef:{0:{cfm:-7,conf:-5},2:{cfm:-7,conf:-5},4:{cfm:-7,conf:-5}},dOk:'Não aceitei vender seguro junto com o empréstimo.',dX:'Vacilei diante de uma venda casada. Cema segurou.'});
  await j.fala('damiao','Então é só o da barraca. Posso assinar?');
  await j.narra('Ele lê em voz alta: valor, parcela, total, data da última. Lê devagar, como quem escolhe fruta. E assina.');
  j.ef({rst:4,conf:3});

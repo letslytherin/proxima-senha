@@ -62,12 +62,16 @@ async j=>{
  j.poe('eu',4.6,3.4,-140);j.poe('cema',2.2,3.4,140);j.poe('rubens',6,3.4,-120);j.painel('---','na ordem');
  await j.titulo('14:10','“Vocês estão me ouvindo?”','Reunião por vídeo com a direção');
  await j.narra('Pelo celular de Dalva, a sala da direção aparece em quadradinhos. Um deles é um teto. Lauro é o que está com a câmera ligada e não sorri.');
- await j.narra('“Dalva, seu microfone.” “Dalva, agora é o seu vídeo.” “Dalva, a senhora está congelada com a boca aberta.”');
+ j.naLinha('dalva',{nome:'Reunião da direção',viva:true,seg:312});
+ await j.fala('lauro','Dalva, seu microfone. Agora é o seu vídeo. Dalva, a senhora está congelada com a boca aberta.');
  await j.fala('cema','A imagem travou de vez. Quero ficar ao menos com o som, para a ata. Todos foram avisados de que está sendo gravado. Em que formato eu salvo?');
  await j.q('e11q8',{ok:async()=>{await j.fala('cema','Só som. E sem a cara do teto.');},x:async()=>{await j.fala('cema','Aí tem imagem, ou tem texto. Quero só ouvido.');}});
- await j.narra('A última coisa que se ouve de Lauro é: “…até a visita de dezembro”.');
- await j.fala('rubens','Tem um senhor no telefone. Contratou um serviço pela central há três dias, sem pisar aqui, e se arrependeu. Está com vergonha de pedir para cancelar.');
- await j.q('e11q10',{ok:async()=>{await j.fala('rubens','Sete dias, sem explicação e com o dinheiro de volta. Ele perguntou se podia mandar um queijo.');},x:async()=>{await j.fala('rubens','Ele ia aceitar, coitado. Mas a lei dá sete dias para quem compra sem estar no balcão.');}},{marca:'arrepende'});
+ await j.fala('lauro','...então ficamos assim, até a visita de dezembro.');
+ j.desliga();
+ await j.narra('Ninguém ouviu o começo da frase. O fim, todo mundo ouviu.');
+ await j.toca('rubens',{nome:'Cliente',viva:true,txt:'Rubens atende no viva-voz e chama você com a mão.'});
+ await j.voz('Contratei um serviço pela central há três dias, sem pisar aí. E me arrependi. Estou até com vergonha de pedir para cancelar.');
+ await j.q('e11q10',{ok:async()=>{await j.fala('rubens','Sete dias, sem explicação e com o dinheiro de volta. Já estou cancelando.');await j.voz('Assim, fácil? Posso mandar um queijo para vocês?');await j.fala('rubens','O queijo a gente não pode aceitar. O obrigado, pode.');j.desliga();},x:async()=>{await j.fala('rubens','Pode cancelar, sim, senhor. A lei dá sete dias para quem contrata sem estar no balcão.');await j.voz('Que alívio. Muito obrigado, viu?');j.desliga();await j.fala('rubens','Ele ia aceitar ficar com o serviço, coitado.');}},{marca:'arrepende'});
 },
 async j=>{
  await j.lugar('agencia','tarde','15:40',{seco:true});equipe(j);j.tira('cema');

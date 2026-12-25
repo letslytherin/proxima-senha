@@ -94,7 +94,7 @@ async j=>{
   {t:'Quem já aprendeu ensina o próximo, e a gente só confere.',m:'mutirao',d:'Combinei que cada pessoa que aprendesse ajudaria a próxima.',ef:{conf:3,ener:-3},faz:async()=>{await j.narra('Demora. Mas uma senhora de noventa anos ensina um rapaz de vinte, e ele agradece de pé.');}}],'ensino');
  await j.narra('Uma cliente idosa vem até você e estende o celular, já desbloqueado.');
  await j.fala('cl3','Faça você, meu bem. Minha senha é...');
- await j.q('e2q8',{ok:async()=>{await j.narra('Ela erra uma vez, volta, acerta. Manda dez centavos para a neta. A neta liga na mesma hora: “Vó, foi você?”');j.humor('cl3','♥');},C:async()=>{await j.narra('Cema aparece ao seu lado como quem brota do piso, pega o papel e pica em oito pedaços.');},x:async()=>{await j.fala('cl3','Ah. Está bem, então.');await j.narra('Ela guarda o celular. Vai continuar pedindo a alguém. Nem sempre vai ser alguém bom.');}},{marca:'senhora'});
+ await j.q('e2q8',{ok:async()=>{await j.narra('Ela erra uma vez, volta, acerta. Manda dez centavos para a neta. O celular toca na mesma hora.');await j.toca('cl3',{nome:'Neta'});await j.voz('Vó? Caíram dez centavos aqui. Foi você?');await j.fala('cl3','Fui eu, sim senhora. Sozinha.');await j.voz('Vó do céu! Manda mais um, para eu ver.');j.desliga();j.humor('cl3','♥');},C:async()=>{await j.narra('Cema aparece ao seu lado como quem brota do piso, pega o papel e pica em oito pedaços.');},x:async()=>{await j.fala('cl3','Ah. Está bem, então.');await j.narra('Ela guarda o celular. Vai continuar pedindo a alguém. Nem sempre vai ser alguém bom.');}},{marca:'senhora'});
 },
 async j=>{
  await j.lugar('agencia','tarde','15:50',{seco:true});equipe(j);

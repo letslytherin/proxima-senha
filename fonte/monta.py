@@ -1,9 +1,15 @@
 """Junta tudo em um HTML único e sem internet: python -X utf8 monta.py"""
 import os,glob,re
 A=os.path.dirname(os.path.abspath(__file__));le=lambda f:open(os.path.join(A,f),encoding='utf-8').read()
-js=[le('three.min.js'),le('config-edital.js'),le('personagens.js')]+[open(f,encoding='utf-8').read() for f in sorted(glob.glob(os.path.join(A,'questoes*.js')))+sorted(glob.glob(os.path.join(A,'expediente*.js')))]+[le('som.js'),le('mundo.js'),le('jogo.js')]
+js=[le('three.min.js'),le('config-edital.js'),le('personagens.js')]+[open(f,encoding='utf-8').read() for f in sorted(glob.glob(os.path.join(A,'questoes*.js')))+sorted(glob.glob(os.path.join(A,'expediente*.js')))]+[le('radio.js'),le('som.js'),le('mundo.js'),le('jogo.js')]
 for j in js: assert '</script' not in j
 h=le('pagina.html').replace('/*CSS*/',le('estilo.css')).replace('<!--JS-->',''.join('<script>%s</script>\n'%j for j in js))
-g=set(re.findall(r"'([^']+)':'",le('personagens.js').split('GLOSSARIO')[1]));u=set(re.findall(r'\[\[([A-Za-zÀ-ú][^\]|]+)',''.join(js[3:-3])))
+g=set(re.findall(r"'([^']+)':'",le('personagens.js').split('GLOSSARIO')[1]));u=set(re.findall(r'\[\[([A-Za-zÀ-ú][^\]|]+)',''.join(js[3:-4])))
 assert all(x in g or x.lower() in g for x in u),u-g
-o=os.path.normpath(os.path.join(A,'..','proxima-senha.html'));open(o,'w',encoding='utf-8').write(h);print(o,len(h.encode())//1024,'KB')
+# versão: muda só quando o jogo muda; o jogo aberto compara com versao.txt e oferece a atualização
+import hashlib,datetime;H=hashlib.sha1(h.encode()).hexdigest()[:8];VT=os.path.join(A,'..','versao.txt')
+v=open(VT,encoding='utf-8').read().strip() if os.path.exists(VT) else ''
+if not v.endswith(H): v=datetime.datetime.now().strftime('%d/%m/%Y %H:%M ')+H;open(VT,'w',encoding='utf-8',newline='').write(v)
+assert h.count('@@VERSAO@@')==1;h=h.replace('@@VERSAO@@',v)
+for n in ('proxima-senha.html','index.html'):o=os.path.normpath(os.path.join(A,'..',n));open(o,'w',encoding='utf-8').write(h)
+print(o,len(h.encode())//1024,'KB')

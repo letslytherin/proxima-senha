@@ -30,18 +30,29 @@ async j=>{
 },
 async j=>{
  await j.lugar('agencia','manha','10:15',{seco:true});equipe(j);fila(j,'cl1','cl2');
- j.poe('eu',2.6,8.6,180);j.poe('celeste',11,16.8,180);j.painel('003','Mesa 1');
+ j.poe('eu',5.4,11.7,180);j.poe('celeste',11,16.8,180);j.painel('003','Mesa 1');
  await j.titulo('10:15','O telefone ainda ligado','Atendimento principal');
- await j.anda('celeste',5,9.6);j.vira('celeste','eu');
+ j.naLinha('celeste',{nome:'“Rapaz do banco”',seg:1454});await j.anda('celeste',4.4,9.7);j.vira('celeste','eu');
  await j.narra('Uma senhora entra sem pegar senha, com o celular no ouvido. Fala baixo, e a mão treme.');
  await j.fala('celeste','O rapaz do banco está aqui na linha. Ele disse para eu não contar a ninguém da agência.');
+ await j.voz('Dona Celeste? A senhora está falando com quem? Não desligue. É para a sua proteção.');
  await j.narra('Cema já está de pé. Ela não corre. Vem andando, o que é pior.');
  j.poe('cema',6.4,8.9,-110);
  await j.fala('cema','A senhora pode desligar. Se for do banco, ele não vai se importar.');
- await j.narra('Dona Celeste desliga. O silêncio dura três segundos. O telefone toca de novo. Ninguém atende.');
+ await j.voz('Não escute essa mulher, dona Celeste. Se a senhora desligar, perde tudo hoje.');
+ await j.fala('cema','Pressa e segredo. Pode desligar.');
+ j.desliga();await j.narra('Dona Celeste desliga. O silêncio dura três segundos.');
+ await j.toca('celeste',{nome:'Número desconhecido',txt:'É ele de novo. Dona Celeste olha para você.',recusa:true});
+ await j.narra('O telefone toca até cansar. Ninguém atende.');
  await j.fala('celeste','Eu já fiz um Pix. Mil e novecentos. Ele disse que era para proteger o dinheiro.');
  j.pista('Os sinais','Pressa, segredo e pedido para mover dinheiro “por proteção”. Banco nenhum pede isso.');
- await j.ordem('Cada minuto conta','Dona Celeste quer fazer tudo ao mesmo tempo. O que vem primeiro?',['Desligar e não atender mais aquele número','Falar com o banco dela por um canal oficial, como o número do cartão','Contestar o Pix e pedir o Mecanismo Especial de Devolução','Registrar a ocorrência na polícia e guardar os protocolos'],'O banco dela abre a contestação ali mesmo, por telefone. Aqui o mecanismo serve: houve golpe. O dinheiro pode voltar todo, em parte ou não voltar, conforme o que ainda houver na conta que recebeu.');
+ await j.ordem('Cada minuto conta','Dona Celeste quer fazer tudo ao mesmo tempo. O que vem primeiro?',['Desligar e não atender mais aquele número','Falar com o banco dela por um canal oficial, como o número do cartão','Contestar o Pix e pedir o Mecanismo Especial de Devolução','Registrar a ocorrência na polícia e guardar os protocolos']);
+ await j.toca('celeste',{nome:'Banco de dona Celeste',disca:true,txt:'Desta vez, é ela quem liga. O número está no verso do cartão.'});
+ await j.voz('Central de atendimento, bom dia.');
+ await j.fala('celeste','Caí em um golpe. Fiz um Pix e quero contestar.');
+ await j.voz('Contestação aberta, dona Celeste. Vamos acionar o banco que recebeu o dinheiro. Anote o protocolo, por favor.');
+ j.desliga();
+ await j.narra('Aqui o mecanismo serve: houve golpe. O dinheiro pode voltar todo, em parte ou não voltar, conforme o que ainda houver na conta que recebeu.');
  j.poeM('ordem',1);j.poe('celeste',2.6,8.25,180,{senta:1});j.poe('eu',2.6,6.35,0,{senta:1});
  await j.fala('celeste','Antes de ligar, mandaram uma mensagem. Eu cliquei. Tinha o nome do banco e tudo.');
  await j.q('e6q1',{ok:async()=>{await j.fala('celeste','Tem até nome. Então não fui só eu.');await j.fala('cema','Não. Não foi só a senhora.');},x:async()=>{await j.fala('cema','Esse nome é de outra coisa. O que ela recebeu finge ser alguém de confiança para tirar dados.');}},{marca:'phish',dOk:'Ajudei dona Celeste a dar nome ao golpe e a agir depressa.'});

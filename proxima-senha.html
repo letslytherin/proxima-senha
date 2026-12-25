@@ -65,12 +65,26 @@ body[data-p=folha] #leg{display:none}.dica small{display:block;font-weight:400;l
 .linha i{background:#e3dccb}
 /* Tela inicial inteira com o tablet deitado */
 @media(orientation:landscape) and (max-height:720px){.capa h1{font-size:2.3rem;margin:0 0 4px}.capa p{margin:4px 0}.capa .avisoed{padding:5px 10px}.capa .slots{gap:6px;margin:6px 0}.capa .slot{padding:6px 14px;min-height:48px}.capa .pe{gap:6px;margin-top:6px}}
+/* rádio, ligações e aviso de versão */
+#lado .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+.estac{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}.estac button{text-align:left;padding:11px 14px;border-radius:14px;border:2px solid var(--lin);background:#fff8ea;color:inherit;font:inherit}.estac b,.estac small{display:block}.estac [aria-checked=true]{border-color:var(--noite);background:var(--noite);color:#fbf4e4}
+#ligacao{position:fixed;left:14px;top:92px;z-index:6;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:26px;background:#1a3129f0;color:#f6ead2;border:2px solid #7fd0a0;pointer-events:none}#ligacao[hidden]{display:none}#ligacao svg{width:26px;height:26px;color:#7fd0a0}#ligacao span{font-weight:700;line-height:1.15}#ligacao small{display:block;font-weight:400;font-size:.8rem;opacity:.85}#ligacao b{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+body.nalinha::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 42%,#0000 26%,#0a1712b8 88%)}
+.fala.tel{background:#1a3129;color:#f6ead2;border-color:#7fd0a0;border-left-color:#7fd0a0}.fala.tel h3,.fala.tel h3 small{color:#a9e3bf}.fala.tel p{font-style:italic}.fala.tel .seg{background:#7fd0a0;color:#132019;border-radius:11px;padding:0 16px}
+.rosto{grid-row:1/3;position:relative;width:104px}.fala .rosto img{width:104px;height:104px;border-radius:50%;filter:saturate(.55) brightness(.85)}.rosto .vulto{width:104px;height:104px;border-radius:50%;background:#33594c;fill:#16281f;display:block}.ondas{display:flex;gap:4px;justify-content:center;align-items:center;height:24px;margin-top:6px}.ondas b{width:5px;height:22px;border-radius:3px;background:#7fd0a0;transform:scaleY(.25);animation:onda .9s ease-in-out infinite alternate}.ondas b:nth-child(2n){animation-duration:.6s}.ondas b:nth-child(3n){animation-duration:.75s;animation-delay:-.3s}@keyframes onda{to{transform:scaleY(1)}}
+.toque .apar{display:block;width:92px;height:92px;margin:0 auto 10px;border-radius:50%;background:#1f7a4d;color:#fff;padding:22px;animation:tremer .7s linear infinite;box-shadow:0 0 0 0 #1f7a4d88}.toque.disca .apar{animation:none;background:#33594c}.toque .atende{background:#1f7a4d!important;color:#fff!important}
+@keyframes tremer{0%{transform:rotate(0);box-shadow:0 0 0 0 #1f7a4d99}10%,30%,50%{transform:rotate(-13deg)}20%,40%,60%{transform:rotate(13deg)}70%,100%{transform:rotate(0);box-shadow:0 0 0 30px #1f7a4d00}}
+@media(max-width:720px),(orientation:portrait){#ligacao{top:112px;left:10px}body.nalinha #leg{top:176px}}
+@media(max-width:720px){.rosto,.fala .rosto img,.rosto .vulto{width:60px}.fala .rosto img,.rosto .vulto{height:60px}.ondas{gap:3px}.ondas b{width:4px}}
+@media(prefers-reduced-motion:reduce){.toque .apar,.ondas b{animation:none}.ondas b{transform:scaleY(.6)}}
+#novav{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:10px 14px;border-radius:16px;background:#1f7a4d;color:#fff;border:2px solid var(--ambar);box-shadow:0 8px 24px #0007}#novav b{display:block}#novav .ok{margin:0;flex:none}
+.fala.tel .rosto{border:0;padding:0}
 </style></head><body>
 <canvas id="cv" aria-label="Cenário em 3D"></canvas><div id="marcas"></div>
 <header id="topo" hidden><div id="hora"></div><div id="med"></div><div id="fitas"></div><button type="button" id="bcad">Bloco <b id="ncad">0</b></button></header>
-<div id="lado"><button type="button" id="gE" aria-label="Girar para a esquerda">⟲</button><button type="button" id="gD" aria-label="Girar para a direita">⟳</button><button type="button" id="zM" aria-label="Aproximar">+</button><button type="button" id="zN" aria-label="Afastar">−</button><button type="button" id="bsom" aria-label="Som">♪</button><button type="button" id="bmenu" aria-label="Ajustes e menu">≡</button></div>
+<div id="lado"><button type="button" id="gE" aria-label="Girar para a esquerda">⟲</button><button type="button" id="gD" aria-label="Girar para a direita">⟳</button><button type="button" id="zM" aria-label="Aproximar">+</button><button type="button" id="zN" aria-label="Afastar">−</button><button type="button" id="bsom" aria-label="Som">♪</button><button type="button" id="brad" aria-label="Rádio"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v11H3ZM6 9 17 3M14 12.5h4M14 16h4"/><circle cx="8.5" cy="14.5" r="2.6"/></svg></button><button type="button" id="bmenu" aria-label="Ajustes e menu">≡</button></div>
 <div id="pad" role="group" aria-label="Andar"><button type="button" data-d="0,1" class="c" aria-label="Andar para cima">▲</button><button type="button" data-d="-1,0" class="e" aria-label="Andar para a esquerda">◀</button><button type="button" data-d="1,0" class="d" aria-label="Andar para a direita">▶</button><button type="button" data-d="0,-1" class="b" aria-label="Andar para baixo">▼</button></div><button type="button" id="usar">Ver<br>ou falar</button>
-<div id="obj" hidden role="status"></div><button type="button" id="segue" hidden>Seguir</button><div id="leg" hidden></div><div id="aviso" hidden role="status"></div>
+<div id="ligacao" hidden role="status"></div><div id="obj" hidden role="status"></div><button type="button" id="segue" hidden>Seguir</button><div id="leg" hidden></div><div id="aviso" hidden role="status"></div>
 <section id="ui" hidden aria-live="polite"></section><section id="tela" hidden></section><div id="glos" hidden role="tooltip"></div><div id="rebob" hidden><div class="tk"><small>SENHA</small><b id="rebn">012</b><small>de novo</small></div></div><div id="veu"></div>
 <script>/**
  * @license
@@ -1685,7 +1699,7 @@ async j=>{
   {t:'Quem já aprendeu ensina o próximo, e a gente só confere.',m:'mutirao',d:'Combinei que cada pessoa que aprendesse ajudaria a próxima.',ef:{conf:3,ener:-3},faz:async()=>{await j.narra('Demora. Mas uma senhora de noventa anos ensina um rapaz de vinte, e ele agradece de pé.');}}],'ensino');
  await j.narra('Uma cliente idosa vem até você e estende o celular, já desbloqueado.');
  await j.fala('cl3','Faça você, meu bem. Minha senha é...');
- await j.q('e2q8',{ok:async()=>{await j.narra('Ela erra uma vez, volta, acerta. Manda dez centavos para a neta. A neta liga na mesma hora: “Vó, foi você?”');j.humor('cl3','♥');},C:async()=>{await j.narra('Cema aparece ao seu lado como quem brota do piso, pega o papel e pica em oito pedaços.');},x:async()=>{await j.fala('cl3','Ah. Está bem, então.');await j.narra('Ela guarda o celular. Vai continuar pedindo a alguém. Nem sempre vai ser alguém bom.');}},{marca:'senhora'});
+ await j.q('e2q8',{ok:async()=>{await j.narra('Ela erra uma vez, volta, acerta. Manda dez centavos para a neta. O celular toca na mesma hora.');await j.toca('cl3',{nome:'Neta'});await j.voz('Vó? Caíram dez centavos aqui. Foi você?');await j.fala('cl3','Fui eu, sim senhora. Sozinha.');await j.voz('Vó do céu! Manda mais um, para eu ver.');j.desliga();j.humor('cl3','♥');},C:async()=>{await j.narra('Cema aparece ao seu lado como quem brota do piso, pega o papel e pica em oito pedaços.');},x:async()=>{await j.fala('cl3','Ah. Está bem, então.');await j.narra('Ela guarda o celular. Vai continuar pedindo a alguém. Nem sempre vai ser alguém bom.');}},{marca:'senhora'});
 },
 async j=>{
  await j.lugar('agencia','tarde','15:50',{seco:true});equipe(j);
@@ -2043,10 +2057,11 @@ async j=>{
  await j.lugar('agencia','tarde','14:40',{seco:true});equipe(j);
  j.poe('eu',2.6,6.35,0,{senta:1});j.poe('damiao',2.6,8.25,180,{senta:1});j.poe('cema',7.6,9.4,-110);j.poe('cl2',14.6,11.65,180,{senta:1});j.painel('037','Mesa 1');
  await j.titulo('14:40','Faltam duas','A proposta está na tela');
- await j.narra('A proposta de Damião está pronta. Com ela, faltam duas para a meta. Alguém da regional está ao telefone, no viva-voz.');
- await j.narra('“Diga que o empréstimo só sai com o seguro de vida junto. Já conta como mais uma.”');
+ await j.narra('A proposta de Damião está pronta. Com ela, faltam duas para a meta. O telefone toca.');
+ await j.toca('eu',{nome:'Regional',viva:true,txt:'Você está com o contrato na outra mão. Vai no viva-voz.'});
+ await j.voz('Faltam duas aí, não é? Diga que o empréstimo só sai com o seguro de vida junto. Já conta como mais uma.');
  await j.fala('cema','Eu não ouvi isso. Ou melhor: ouvi, anotei a hora e quero saber o que {nome} acha.');
- await j.q('e5q6',{ok:async()=>{await j.narra('A voz do telefone fala de sinal ruim e desliga.');await j.fala('cema','Vou registrar. Não contra uma pessoa. Contra a frase.');},x:async()=>{await j.fala('cema','Não. Isso tem nome, e está no Código do Consumidor.');await j.narra('Damião olha de um para o outro, com a caneta no ar.');}},{marca:'casada',ef:{0:{cfm:-7,conf:-5},2:{cfm:-7,conf:-5},4:{cfm:-7,conf:-5}},dOk:'Não aceitei vender seguro junto com o empréstimo.',dX:'Vacilei diante de uma venda casada. Cema segurou.'});
+ await j.q('e5q6',{ok:async()=>{await j.voz('Alô? Está cortando. O sinal aqui é péssimo. Depois a gente conversa.');j.desliga();await j.fala('cema','Vou registrar. Não contra uma pessoa. Contra a frase.');},x:async()=>{await j.fala('cema','Não. Isso tem nome, e está no Código do Consumidor.');await j.voz('Quem está falando aí? Alô? Está cortando.');j.desliga();await j.narra('Damião olha de um para o outro, com a caneta no ar.');}},{marca:'casada',ef:{0:{cfm:-7,conf:-5},2:{cfm:-7,conf:-5},4:{cfm:-7,conf:-5}},dOk:'Não aceitei vender seguro junto com o empréstimo.',dX:'Vacilei diante de uma venda casada. Cema segurou.'});
  await j.fala('damiao','Então é só o da barraca. Posso assinar?');
  await j.narra('Ele lê em voz alta: valor, parcela, total, data da última. Lê devagar, como quem escolhe fruta. E assina.');
  j.ef({rst:4,conf:3});
@@ -2117,18 +2132,29 @@ async j=>{
 },
 async j=>{
  await j.lugar('agencia','manha','10:15',{seco:true});equipe(j);fila(j,'cl1','cl2');
- j.poe('eu',2.6,8.6,180);j.poe('celeste',11,16.8,180);j.painel('003','Mesa 1');
+ j.poe('eu',5.4,11.7,180);j.poe('celeste',11,16.8,180);j.painel('003','Mesa 1');
  await j.titulo('10:15','O telefone ainda ligado','Atendimento principal');
- await j.anda('celeste',5,9.6);j.vira('celeste','eu');
+ j.naLinha('celeste',{nome:'“Rapaz do banco”',seg:1454});await j.anda('celeste',4.4,9.7);j.vira('celeste','eu');
  await j.narra('Uma senhora entra sem pegar senha, com o celular no ouvido. Fala baixo, e a mão treme.');
  await j.fala('celeste','O rapaz do banco está aqui na linha. Ele disse para eu não contar a ninguém da agência.');
+ await j.voz('Dona Celeste? A senhora está falando com quem? Não desligue. É para a sua proteção.');
  await j.narra('Cema já está de pé. Ela não corre. Vem andando, o que é pior.');
  j.poe('cema',6.4,8.9,-110);
  await j.fala('cema','A senhora pode desligar. Se for do banco, ele não vai se importar.');
- await j.narra('Dona Celeste desliga. O silêncio dura três segundos. O telefone toca de novo. Ninguém atende.');
+ await j.voz('Não escute essa mulher, dona Celeste. Se a senhora desligar, perde tudo hoje.');
+ await j.fala('cema','Pressa e segredo. Pode desligar.');
+ j.desliga();await j.narra('Dona Celeste desliga. O silêncio dura três segundos.');
+ await j.toca('celeste',{nome:'Número desconhecido',txt:'É ele de novo. Dona Celeste olha para você.',recusa:true});
+ await j.narra('O telefone toca até cansar. Ninguém atende.');
  await j.fala('celeste','Eu já fiz um Pix. Mil e novecentos. Ele disse que era para proteger o dinheiro.');
  j.pista('Os sinais','Pressa, segredo e pedido para mover dinheiro “por proteção”. Banco nenhum pede isso.');
- await j.ordem('Cada minuto conta','Dona Celeste quer fazer tudo ao mesmo tempo. O que vem primeiro?',['Desligar e não atender mais aquele número','Falar com o banco dela por um canal oficial, como o número do cartão','Contestar o Pix e pedir o Mecanismo Especial de Devolução','Registrar a ocorrência na polícia e guardar os protocolos'],'O banco dela abre a contestação ali mesmo, por telefone. Aqui o mecanismo serve: houve golpe. O dinheiro pode voltar todo, em parte ou não voltar, conforme o que ainda houver na conta que recebeu.');
+ await j.ordem('Cada minuto conta','Dona Celeste quer fazer tudo ao mesmo tempo. O que vem primeiro?',['Desligar e não atender mais aquele número','Falar com o banco dela por um canal oficial, como o número do cartão','Contestar o Pix e pedir o Mecanismo Especial de Devolução','Registrar a ocorrência na polícia e guardar os protocolos']);
+ await j.toca('celeste',{nome:'Banco de dona Celeste',disca:true,txt:'Desta vez, é ela quem liga. O número está no verso do cartão.'});
+ await j.voz('Central de atendimento, bom dia.');
+ await j.fala('celeste','Caí em um golpe. Fiz um Pix e quero contestar.');
+ await j.voz('Contestação aberta, dona Celeste. Vamos acionar o banco que recebeu o dinheiro. Anote o protocolo, por favor.');
+ j.desliga();
+ await j.narra('Aqui o mecanismo serve: houve golpe. O dinheiro pode voltar todo, em parte ou não voltar, conforme o que ainda houver na conta que recebeu.');
  j.poeM('ordem',1);j.poe('celeste',2.6,8.25,180,{senta:1});j.poe('eu',2.6,6.35,0,{senta:1});
  await j.fala('celeste','Antes de ligar, mandaram uma mensagem. Eu cliquei. Tinha o nome do banco e tudo.');
  await j.q('e6q1',{ok:async()=>{await j.fala('celeste','Tem até nome. Então não fui só eu.');await j.fala('cema','Não. Não foi só a senhora.');},x:async()=>{await j.fala('cema','Esse nome é de outra coisa. O que ela recebeu finge ser alguém de confiança para tirar dados.');}},{marca:'phish',dOk:'Ajudei dona Celeste a dar nome ao golpe e a agir depressa.'});
@@ -2297,7 +2323,7 @@ async j=>{
  j.pista('A ordem errada','A regional pediu a Naíra uma lista de clientes pelo celular pessoal. Ela recusou, e falaram do contrato dela.');
  await j.humana('naira','O pedido fere o sigilo, e ela tem razão. Mas o contrato dela acaba em dezembro, e quem ligou manda mais do que vocês dois juntos.','O que você faz?',[
   {t:'Escrever o registro com ela e assinar junto.',m:'assinou',d:'Assinei com Naíra o registro da ordem errada.',ef:{cfm:5,conf:3,ener:-5},faz:async()=>{await j.narra('Dois nomes no fim da folha. O dela com letra redonda. O seu logo embaixo, para ninguém ler um sem ler o outro.');}},
-  {t:'Ir com ela até Dalva, agora, e contar tudo.',m:'dalva',d:'Fui com Naíra contar a Dalva sobre a ordem errada.',ef:{conf:3,cfm:3,ener:-3},faz:async()=>{await j.fala('dalva','Deram o número de onde ligaram? Ótimo. Vou retornar no viva-voz, com a porta aberta.');}},
+  {t:'Ir com ela até Dalva, agora, e contar tudo.',m:'dalva',d:'Fui com Naíra contar a Dalva sobre a ordem errada.',ef:{conf:3,cfm:3,ener:-3},faz:async()=>{await j.fala('dalva','Deram o número de onde ligaram? Ótimo. Vou retornar no viva-voz, com a porta aberta.');await j.toca('dalva',{nome:'Regional',disca:true,viva:true,txt:'A porta está aberta. Cema também veio ouvir.'});await j.voz('Regional, pois não.');await j.fala('dalva','Boa tarde. Aqui é a gerente. O senhor pediu uma lista de clientes à minha aprendiz. Pode repetir o pedido para mim?');await j.voz('Isso... deve ter havido um engano.');await j.fala('dalva','Também achei. Da próxima vez, peça a mim, por escrito. Passar bem.');j.desliga();await j.narra('Dalva põe o telefone na mesa com muito cuidado. É assim que ela fica brava.');}},
   {t:'Dizer a ela que envie desta vez, para não arriscar o contrato.',m:'deixou',d:'Aconselhei Naíra a mandar a lista, para proteger o contrato dela.',ef:{cfm:-8,rst:5},faz:async()=>{await j.narra('Ela olha para você por um tempo. Depois se senta, digita e não diz mais nada até as cinco.');}}],'apoio');
  await j.fala('cema','Já que estamos no assunto. Tenho uma conversa com o time na sexta, sobre vantagem e agente público. Teste comigo.');
  await j.q('e7q3',{ok:async()=>{await j.fala('cema','Oferecer já conta. É a parte que mais assusta a plateia.');},x:async()=>{await j.fala('cema','Essa lei é da empresa, e não depende de alguém aceitar. Vou pôr isso em letra grande.');}});
@@ -2511,13 +2537,18 @@ async j=>{
  await j.titulo('16:00','No ar','A rádio veio à praça');
  await j.fala('gilda','Boa tarde, Poço das Acácias! Estamos ao vivo da praça, com {nome}, do banco. Explique para a Rosa, que está aqui e vende caldo de cana: por que tudo subiu?');
  await j.narra('Você fala da procura, do frete, da chuva que faltou e dos juros que esfriam a compra. Usa a palavra “tomate” quatro vezes. Rosa concorda com a cabeça.');
- await j.fala('gilda','Tem ouvinte na linha. Pergunta se criptomoeda é dinheiro oficial, igual ao real.');
+ await j.fala('gilda','Tem ouvinte na linha!');
+ await j.toca('gilda',{nome:'Ouvinte na linha',viva:true,txt:'Gilda encosta o telefone no microfone.'});
+ await j.voz('Boa tarde, Gilda! Quero saber: criptomoeda é dinheiro oficial, igual ao real?');
  await j.q('e9q4',{ok:async()=>{await j.fala('naira','Perfeito! Quer dizer… silêncio, estou no ar.');},x:async()=>{await j.fala('teodora','Com licença, microfone. A lei separa as duas coisas, meu filho.');}},{marca:'cripto'});
- await j.fala('gilda','Última. O ouvinte quer saber quanto vai estar o preço do feijão em dezembro.');
+ await j.fala('gilda','Última pergunta, meu ouvinte.');
+ await j.voz('E o feijão? Quanto vai estar o preço em dezembro?');
  await j.humana('gilda','O silêncio no rádio dura mais do que os outros silêncios. A cidade inteira está ouvindo. Você não sabe a resposta. Ninguém sabe.','O que você diz?',[
   {t:'“Não sei. Volto na quarta com o que se pode saber.”',m:'naosei',d:'Disse ao vivo que não sabia uma resposta.',ef:{conf:3,cfm:4},faz:async()=>{await j.narra('Um segundo. Dois. Rosa bate palma, sozinha. Depois Damião. Gilda sorri com o microfone.');}},
   {t:'Dar um palpite com firmeza, para a rádio não ficar muda.',m:'chute',d:'Dei um palpite ao vivo como se fosse certeza.',ef:{cfm:-5,rst:3,conf:-2},faz:async()=>{await j.narra('A frase sai bonita. Damião anota o número na mão. Você queria que ele não tivesse anotado.');}},
   {t:'Passar o microfone a Teodora, que estuda o assunto há anos.',m:'teodora',d:'Passei a pergunta a Teodora no meio do programa.',ef:{conf:5},faz:async()=>{await j.fala('teodora','Ninguém sabe, meu caro. Quem disser que sabe está vendendo alguma coisa.');}}],'radio');
+ await j.voz(j.m('radio')==='chute'?'Anotei o número aqui. Obrigado!':'Gostei. Obrigado pela sinceridade!');
+ j.desliga();
 },
 async j=>{
  const r=j.m('radio');
@@ -2712,12 +2743,16 @@ async j=>{
  j.poe('eu',4.6,3.4,-140);j.poe('cema',2.2,3.4,140);j.poe('rubens',6,3.4,-120);j.painel('---','na ordem');
  await j.titulo('14:10','“Vocês estão me ouvindo?”','Reunião por vídeo com a direção');
  await j.narra('Pelo celular de Dalva, a sala da direção aparece em quadradinhos. Um deles é um teto. Lauro é o que está com a câmera ligada e não sorri.');
- await j.narra('“Dalva, seu microfone.” “Dalva, agora é o seu vídeo.” “Dalva, a senhora está congelada com a boca aberta.”');
+ j.naLinha('dalva',{nome:'Reunião da direção',viva:true,seg:312});
+ await j.fala('lauro','Dalva, seu microfone. Agora é o seu vídeo. Dalva, a senhora está congelada com a boca aberta.');
  await j.fala('cema','A imagem travou de vez. Quero ficar ao menos com o som, para a ata. Todos foram avisados de que está sendo gravado. Em que formato eu salvo?');
  await j.q('e11q8',{ok:async()=>{await j.fala('cema','Só som. E sem a cara do teto.');},x:async()=>{await j.fala('cema','Aí tem imagem, ou tem texto. Quero só ouvido.');}});
- await j.narra('A última coisa que se ouve de Lauro é: “…até a visita de dezembro”.');
- await j.fala('rubens','Tem um senhor no telefone. Contratou um serviço pela central há três dias, sem pisar aqui, e se arrependeu. Está com vergonha de pedir para cancelar.');
- await j.q('e11q10',{ok:async()=>{await j.fala('rubens','Sete dias, sem explicação e com o dinheiro de volta. Ele perguntou se podia mandar um queijo.');},x:async()=>{await j.fala('rubens','Ele ia aceitar, coitado. Mas a lei dá sete dias para quem compra sem estar no balcão.');}},{marca:'arrepende'});
+ await j.fala('lauro','...então ficamos assim, até a visita de dezembro.');
+ j.desliga();
+ await j.narra('Ninguém ouviu o começo da frase. O fim, todo mundo ouviu.');
+ await j.toca('rubens',{nome:'Cliente',viva:true,txt:'Rubens atende no viva-voz e chama você com a mão.'});
+ await j.voz('Contratei um serviço pela central há três dias, sem pisar aí. E me arrependi. Estou até com vergonha de pedir para cancelar.');
+ await j.q('e11q10',{ok:async()=>{await j.fala('rubens','Sete dias, sem explicação e com o dinheiro de volta. Já estou cancelando.');await j.voz('Assim, fácil? Posso mandar um queijo para vocês?');await j.fala('rubens','O queijo a gente não pode aceitar. O obrigado, pode.');j.desliga();},x:async()=>{await j.fala('rubens','Pode cancelar, sim, senhor. A lei dá sete dias para quem contrata sem estar no balcão.');await j.voz('Que alívio. Muito obrigado, viu?');j.desliga();await j.fala('rubens','Ele ia aceitar ficar com o serviço, coitado.');}},{marca:'arrepende'});
 },
 async j=>{
  await j.lugar('agencia','tarde','15:40',{seco:true});equipe(j);j.tira('cema');
@@ -2915,17 +2950,69 @@ async j=>{
 }]};
 })();
 </script>
+<script>/* Rádio da Praça. Músicas compostas por código, na hora, sem arquivo e sem internet. A estação Revisão usa a voz do próprio aparelho.
+ Cada estação de música: bpm, n (dezesseis avos por compasso), ac (acordes em número MIDI), esc (notas da melodia), rit (ritmos da melodia), bat (percussão por passo). */
+(function(){'use strict';
+const EST={
+ calma:{nome:'Ventilador de teto',d:'A música de sempre, bem lenta'},
+ bossa:{nome:'Sombra da acácia',d:'Violão macio, para ler sem pressa',bpm:112,n:16,vol:.8,ac:[[45,60,64,67,71],[50,60,65,69,72],[43,59,62,65,69],[48,59,64,67,71]],esc:[67,69,71,72,74,76,79],rit:[[0,6,10],[2,8,14],[0,4,11]],mel:'sine',dur:3.2,
+  bat:{b:[0,6,8,14],a:[0,5,8,13],c:[0,6,12],s:[0,2,4,6,8,10,12,14]}},
+ forro:{nome:'Feira de sábado',d:'Sanfona, zabumba e triângulo',bpm:104,n:16,vol:.75,ac:[[43,59,62,67],[43,59,62,65],[48,60,64,67],[50,57,62,66]],esc:[67,69,71,72,74,76,77,79],rit:[[0,2,3,6,8,10,11,14],[0,3,6,8,11,12,14],[0,2,4,6,8,11]],mel:'sawtooth',dur:1.5,
+  bat:{b:[0,3,8,11],z:[0,3,8,11],r:[6,14],t:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],ta:[2,6,10,14],a:[2,6,10,14]}},
+ xote:{nome:'Fila sem pressa',d:'Xote lento, para dançar com a cabeça',bpm:78,n:16,vol:.78,ac:[[41,57,60,65],[46,58,62,65],[48,55,60,64],[41,57,60,65]],esc:[65,67,69,70,72,74,76,77],rit:[[0,3,4,7,8,12],[0,2,4,8,11,12],[0,4,6,8,10,12,14]],mel:'triangle',dur:1.9,
+  bat:{b:[0,6,8,14],z:[0,8],r:[4,12],t:[0,2,3,4,6,7,8,10,11,12,14,15],ta:[4,12],a:[4,12]}},
+ lei:{nome:'Revisão falada',d:'Uma voz lê o que você já respondeu. As que você errou vêm primeiro.'},
+ nada:{nome:'Sem música',d:'Só o ventilador e os avisos'}};
+const hz=n=>440*Math.pow(2,(n-69)/12);let ru=null;
+function sopro(C){if(!ru){ru=C.createBuffer(1,C.sampleRate*.5,C.sampleRate);const d=ru.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}return ru;}
+function som(C,s,f,t,d,v,tipo,corte){const o=C.createOscillator(),g=C.createGain(),q=C.createBiquadFilter();q.type='lowpass';q.frequency.value=corte;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(q).connect(g).connect(s);o.start(t);o.stop(t+d+.05);}
+function chiado(C,s,t,d,v,corte){const b=C.createBufferSource(),g=C.createGain(),q=C.createBiquadFilter();b.buffer=sopro(C);q.type='bandpass';q.frequency.value=corte;q.Q.value=.9;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);b.connect(q).connect(g).connect(s);b.start(t);b.stop(t+d+.02);}
+function surdo(C,s,t,v){const o=C.createOscillator(),g=C.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(52,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+.24);o.connect(g).connect(s);o.start(t);o.stop(t+.3);}
+/* A melodia nasce de uma frase de dois compassos, repetida no molde A A B A, para soar como canção e não como sorteio. */
+function frase(e){const r=[];let k=Math.floor(Math.random()*e.esc.length);for(let c=0;c<2;c++){const rt=e.rit[Math.floor(Math.random()*e.rit.length)];r.push(rt.map(p=>{k=Math.max(0,Math.min(e.esc.length-1,k+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));return [p,k];}));}return r;}
+function banda(id){const e=EST[id];let c=0,A,B;return function(C,s,t){const p=60/e.bpm/4,ac=e.ac[c%e.ac.length],h=e.bat;if(c%16===0){A=frase(e);B=frase(e);}
+  (h.b||[]).forEach((x,i)=>som(C,s,hz(ac[0]+(i%2?7:0)-(ac[0]>47?12:0)),t+x*p,p*3.2,.26,'triangle',700));
+  (h.a||[]).forEach(x=>ac.slice(1).forEach((n,i)=>som(C,s,hz(n),t+x*p+i*.007,p*(id==='bossa'?3.4:1.3),.045,id==='bossa'?'triangle':'sawtooth',id==='bossa'?1800:1300)));
+  (h.z||[]).forEach(x=>surdo(C,s,t+x*p,.34));(h.r||[]).forEach(x=>chiado(C,s,t+x*p,.06,(h.ta||[]).includes(x)?.16:.07,2100));
+  (h.c||[]).forEach(x=>som(C,s,820,t+x*p,.05,.05,'triangle',2400));(h.s||[]).forEach(x=>chiado(C,s,t+x*p,.04,.022,6000));
+  (h.t||[]).forEach(x=>som(C,s,4100,t+x*p,(h.ta||[]).includes(x)?.16:.04,(h.ta||[]).includes(x)?.022:.011,'square',7000));
+  const bl=Math.floor(c/4)%4,F=(bl===2?B:A)[c%2];if(id!=='bossa'||bl!==1)F.forEach(([x,k])=>{let n=e.esc[k];if(x%8===0){const cl=ac.slice(1).map(y=>y%12);n=e.esc.slice().sort((a,b)=>Math.abs(a-n)-Math.abs(b-n)).find(y=>cl.includes(y%12))||n;}som(C,s,hz(n),t+x*p,p*e.dur+.08,id==='bossa'?.13:.075,e.mel,id==='bossa'?1800:2300);});
+  c++;return e.n*p;};}
+/* Voz: um relógio só decide falar, calar ou esperar. */
+let tv=null,falando=null,folga=0,op=null;const V=window.speechSynthesis;
+function voz(){if(!V)return null;const L=V.getVoices().filter(v=>/^pt([-_]BR)?$/i.test(v.lang));return L.find(v=>v.localService)||L[0]||null;}
+function cala(){if(falando){falando=null;V.cancel();}}
+let curtas=0;function fala(o){op=o;curtas=0;clearInterval(tv);cala();folga=0;if(!V)return;tv=setInterval(()=>{
+  if(op.pausa()||document.hidden){if(falando){op.volta&&op.volta();cala();}return;}
+  if(falando||Date.now()<folga)return;const v=voz();if(!v)return;const t=op.texto();if(!t)return;
+  const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;u.volume=op.vol();falando=u;const t0=Date.now();u.onend=u.onerror=()=>{if(falando===u){falando=null;curtas=Date.now()-t0<250?curtas+1:0;if(curtas>2){clearInterval(tv);tv=null;op.falhou&&op.falhou();}folga=Date.now()+1800;}};V.speak(u);},500);}
+function quieta(){clearInterval(tv);tv=null;cala();}
+if(V)V.getVoices();
+window.RADIO={EST,banda,fala,quieta,voz};
+})();
+</script>
 <script>/* Sons feitos por código (Web Audio). Nenhum arquivo externo. */
 (function(){'use strict';let C=null,m,chuva,mus,ligado=true,tm=null,passo=0;
 const AC=[[174.6,261.6,329.6,440],[146.8,220,261.6,349.2],[116.5,233.1,293.7,349.2],[130.8,196,261.6,329.6],[174.6,220,261.6,349.2]],MEL=[698.5,587.3,523.3,440,392,349.2];
 function ini(){if(C||!ligado)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{C=new A();}catch(e){return;}m=C.createGain();m.gain.value=.5;m.connect(C.destination);
  const n=C.createBuffer(1,C.sampleRate*3,C.sampleRate),d=n.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=.97*b+.03*(Math.random()*2-1);d[i]=b*5+(Math.random()*2-1)*.12;}
- const s=C.createBufferSource();s.buffer=n;s.loop=true;const f=C.createBiquadFilter();f.type='bandpass';f.frequency.value=1100;f.Q.value=.4;chuva=C.createGain();chuva.gain.value=molhado?.11:0;s.connect(f).connect(chuva).connect(m);const vf=C.createBiquadFilter(),vg=C.createGain(),lf=C.createOscillator(),lg=C.createGain();vf.type='lowpass';vf.frequency.value=260;vg.gain.value=.05;lf.frequency.value=.21;lg.gain.value=.018;lf.connect(lg).connect(vg.gain);lf.start();s.connect(vf).connect(vg).connect(m);s.start();mus=C.createGain();mus.gain.value=.32;mus.connect(m);toca();}
+ const s=C.createBufferSource();s.buffer=n;s.loop=true;const f=C.createBiquadFilter();f.type='bandpass';f.frequency.value=1100;f.Q.value=.4;chuva=C.createGain();chuva.gain.value=molhado?.11:0;s.connect(f).connect(chuva).connect(m);const vf=C.createBiquadFilter(),vg=C.createGain(),lf=C.createOscillator(),lg=C.createGain();vf.type='lowpass';vf.frequency.value=260;vg.gain.value=.05;lf.frequency.value=.21;lg.gain.value=.018;lf.connect(lg).connect(vg.gain);lf.start();s.connect(vf).connect(vg).connect(m);s.start();toca();}
 function nota(f,t,d,v,tipo,saida){const o=C.createOscillator(),g=C.createGain(),q=C.createBiquadFilter();q.type='lowpass';q.frequency.value=1400;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(d*.3,.9));g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(q).connect(g).connect(saida||mus);o.start(t);o.stop(t+d+.1);}
-function toca(){clearTimeout(tm);if(!C||!ligado)return;const t=C.currentTime+.05,a=AC[passo++%5];nota(a[0]/2,t,4.6,.12,'sine');a.slice(1).forEach((f,i)=>nota(f,t+.35+i*.32,3.2,.05,'triangle'));for(let i=0;i<4;i++)if(Math.random()<.5)nota(MEL[Math.floor(Math.random()*6)],t+1.4+i*.7,1.5,.04,'triangle');tm=setTimeout(toca,4400);}
-const E={pagina:()=>nota(520,C.currentTime,.12,.05,'triangle',m),certo:()=>[523,659,784].forEach((f,i)=>nota(f,C.currentTime+i*.11,.7,.12,'sine',m)),erro:()=>[294,247].forEach((f,i)=>nota(f,C.currentTime+i*.18,.8,.12,'sine',m)),fita:()=>{for(let i=0;i<9;i++)nota(1500-i*20,C.currentTime+i*.08,.05,.05,'square',m);[523,784].forEach((f,i)=>nota(f,C.currentTime+.85+i*.2,.7,.1,'sine',m));},senha:()=>[784,523].forEach((f,i)=>nota(f,C.currentTime+i*.28,1.1,.13,'sine',m)),pista:()=>[660,880].forEach((f,i)=>nota(f,C.currentTime+i*.08,.35,.07,'triangle',m))};
-let molhado=false;window.SOM={ini,chuva(b){molhado=b;if(chuva)chuva.gain.setTargetAtTime(b?.11:0,C.currentTime,.6);},liga(b){ligado=b;if(!b){clearTimeout(tm);C&&C.suspend();}else if(C){C.resume();toca();}else ini();},ef(n){if(C&&ligado&&C.state==='running')try{E[n]();}catch(e){}}};
-document.addEventListener('visibilitychange',()=>{if(!C)return;if(document.hidden){clearTimeout(tm);C.suspend();}else if(ligado){C.resume();toca();}});
+/* A estação toca num canal próprio: ao trocar, o canal antigo abaixa e some. */
+let naLinha=false,est='calma',vol=1,lei=null;const VOL=[.45,1,1.7];
+function para(){clearTimeout(tm);tm=null;RADIO.quieta();if(C&&mus){const v=mus;v.gain.cancelScheduledValues(C.currentTime);v.gain.setTargetAtTime(0,C.currentTime,.12);setTimeout(()=>v.disconnect(),900);mus=null;}}
+function toca(){para();if(!C||!ligado)return;const e=RADIO.EST[est];mus=C.createGain();mus.gain.value=(naLinha?.0001:1)*(est==='lei'?.13:.32*(e.vol||1))*VOL[vol];mus.connect(m);if(est==='nada')return;
+ if(est==='lei'&&lei&&!naLinha)RADIO.fala({...lei,vol:()=>[.55,.8,1][vol]});
+ if(est==='calma'||est==='lei'){const f=()=>{if(C.state!=='running'){C.resume();tm=setTimeout(f,400);return;}calma();tm=setTimeout(f,4400);};f();return;}
+ const b=RADIO.banda(est);let q=0;const f=()=>{if(C.state!=='running'){C.resume();q=0;}else{if(q<C.currentTime)q=C.currentTime+.08;while(q<C.currentTime+.6)q+=b(C,mus,q);}tm=setTimeout(f,200);};f();}
+function calma(){const t=C.currentTime+.05,a=AC[passo++%5];nota(a[0]/2,t,4.6,.12,'sine');a.slice(1).forEach((f,i)=>nota(f,t+.35+i*.32,3.2,.05,'triangle'));for(let i=0;i<4;i++)if(Math.random()<.5)nota(MEL[Math.floor(Math.random()*6)],t+1.4+i*.7,1.5,.04,'triangle');}
+/* campainha e linha telefônica */
+let sino=null,linha=null;const chia=(t,d,v,f)=>{const b=C.createBufferSource(),g=C.createGain(),q=C.createBiquadFilter(),n=C.createBuffer(1,Math.ceil(C.sampleRate*d),C.sampleRate),x=n.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;b.buffer=n;q.type='bandpass';q.frequency.value=f;q.Q.value=.8;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+d*.8);g.gain.linearRampToValueAtTime(0,t+d);b.connect(q).connect(g).connect(m);b.start(t);};
+const tom=(f,t,d,v,tipo)=>{const o=C.createOscillator(),g=C.createGain();o.type=tipo||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(m);o.start(t);o.stop(t+d+.02);};
+function toque(){if(!C||!ligado||C.state!=='running')return;const t=C.currentTime+.02;for(let i=0;i<22;i++)nota(i%2?1180:1420,t+i*.045,.16,.1,'triangle',m);}
+const E={vozlinha:()=>{const n=5+Math.floor(Math.random()*4);for(let i=0;i<n;i++){const t=C.currentTime+.05+i*.085;tom(330+Math.random()*190,t,.06,.022,'square');}},gancho:()=>{chia(C.currentTime,.05,.25,900);tom(425,C.currentTime+.25,.22,.05);tom(425,C.currentTime+.7,.22,.05);},disca:()=>[[697,1209],[770,1336],[852,1477],[697,1336],[941,1336],[770,1209],[852,1209],[697,1477]].forEach((p,i)=>p.forEach(f=>tom(f,C.currentTime+.05+i*.13,.09,.045))),pagina:()=>nota(520,C.currentTime,.12,.05,'triangle',m),certo:()=>[523,659,784].forEach((f,i)=>nota(f,C.currentTime+i*.11,.7,.12,'sine',m)),erro:()=>[294,247].forEach((f,i)=>nota(f,C.currentTime+i*.18,.8,.12,'sine',m)),fita:()=>{for(let i=0;i<9;i++)nota(1500-i*20,C.currentTime+i*.08,.05,.05,'square',m);[523,784].forEach((f,i)=>nota(f,C.currentTime+.85+i*.2,.7,.1,'sine',m));},senha:()=>[784,523].forEach((f,i)=>nota(f,C.currentTime+i*.28,1.1,.13,'sine',m)),pista:()=>[660,880].forEach((f,i)=>nota(f,C.currentTime+i*.08,.35,.07,'triangle',m))};
+let molhado=false;window.SOM={ini,campainha(b){clearInterval(sino);sino=null;if(b){toque();sino=setInterval(toque,2600);}},linha(b){naLinha=b;if(!C)return;if(linha){linha.stop();linha=null;}if(b){linha=C.createBufferSource();const n=C.createBuffer(1,C.sampleRate*2,C.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;linha.buffer=n;linha.loop=true;const q=C.createBiquadFilter(),g=C.createGain();q.type='bandpass';q.frequency.value=1700;q.Q.value=.6;g.gain.value=.012;linha.connect(q).connect(g).connect(m);linha.start();}if(ligado)toca();},chuva(b){molhado=b;if(chuva)chuva.gain.setTargetAtTime(b?.11:0,C.currentTime,.6);},liga(b){if(b===ligado&&C)return;ligado=b;if(!b){para();C&&C.suspend();}else if(C){C.resume();toca();}else ini();},radio(e,v,l){if(!RADIO.EST[e])e='calma';if(l)lei=l;const mudou=e!==est||v!==vol;est=e;vol=v;if(mudou&&C&&ligado)toca();},get estado(){return {est,vol,ligado,ctx:C&&C.state,t:C&&C.currentTime,ganho:mus&&mus.gain.value};},get no(){return {C,mus};},ef(n){if(C&&ligado&&C.state==='running')try{E[n]();}catch(e){}}};
+document.addEventListener('visibilitychange',()=>{if(!C)return;if(document.hidden){para();C.suspend();}else if(ligado){C.resume();toca();}});
 })();
 </script>
 <script>/* Mundo 3D do Próxima Senha: cenários, bonecos, câmera e caminho. Não conhece história nem questões. */
@@ -3145,6 +3232,13 @@ function anda(id,x,z,exato){const a=atores[id];if(!a)return Promise.resolve();a.
 function vira(id,o){const a=atores[id],b=atores[o];if(a&&b&&a!==b&&(!a.senta||a.ap.rodas))a.gir=Math.atan2(b.g.position.x-a.g.position.x,b.g.position.z-a.g.position.z);}
 function humor(id,s){const a=atores[id];if(!a||rapido)return;let e=document.getElementById('hum-'+id);if(!e){e=document.createElement('i');e.id='hum-'+id;e.className='hum';lab.appendChild(e);}e.textContent=s;a.hum=2.6;}
 const foto=()=>({n:nome,h:hora,a:Object.values(atores).map(a=>({id:a.id,ap:a.ap,x:a.g.position.x,z:a.g.position.z,gr:a.gir*180/Math.PI,o:{senta:a.senta,rotina:a.rotina,ronda:a.ronda,ri:a.ri}}))});
+/* aparelho na mão direita: 'fone' vai ao ouvido, 'viva' fica à frente do rosto, no viva-voz */
+const POSE={fone:{bD:[-1.5,-2.3,-.12],cx:.05},viva:{bD:[-.8,-1.75,-.45],cx:.22},/* sentado, o monitor esconde a mão: o braço sobe para o lado */vivaS:{bD:[-1.35,-1.25,.5],cx:.1}};
+function segura(id,t){const a=atores[id];if(!a)return;if(a.apar){a.bD.dobra.remove(a.apar);a.apar.traverse(o=>o.isMesh&&(o.geometry.dispose(),o.material.dispose()));a.apar=null;}a.tel=t||null;if(!t)return;
+ const g=new T.Group(),p=(w,h,d,c,x,y,z,e)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color:c,emissive:e||'#000000'}));m.position.set(x,y,z);g.add(m);};
+ if(t==='fone'){p(.05,.2,.036,'#1d2a33',0,0,0);p(.062,.05,.056,'#1d2a33',-.02,.085,0);p(.062,.05,.056,'#1d2a33',-.02,-.085,0);}
+ else{p(.09,.18,.016,'#1d2a33',0,0,0);p(.078,.155,.004,'#bfe3d2',0,0,.01,'#4f8f78');}
+ g.position.set(...(t==='fone'?[-.03,-.27,0]:[0,-.29,.04]));g.rotation.set(...(t==='fone'?[.25,0,0]:[2.6,0,0]));a.bD.dobra.add(g);a.apar=g;}
 function volta(f){poeCena(f.n,f.h);Object.keys(atores).forEach(i=>{if(!f.a.some(a=>a.id===i))tira(i);});f.a.forEach(a=>poe(a.id,a.ap,a.x,a.z,a.gr,a.o));}
 
 /* ---------- câmera ---------- */
@@ -3199,6 +3293,7 @@ function passo(a,dt,t){const p=a.g.position;let andando=0;
  if(a.senta){al.pE=al.pD=-1.45;al.jE=al.jD=1.42;al.y=-.16;al.bE=-.42;al.bD=-.42;al.cE=al.cD=-.85;if(!a.fala&&Math.sin(u*.37)>.1){al.bD=-.62+Math.sin(u*5)*.05;al.yD=-.3+Math.sin(u*7)*.12;al.cx=.14;}}
  if(G){['bE','bD'].forEach(b=>{if(G[b]){al[b]=G[b][0];al['c'+b[1]]=G[b][1];al['y'+b[1]]=G[b][2];}});al.cx=G.cx||0;}
  if(a.fala){al.bD=-.55+Math.sin(u*2.6)*.4;al.cD=-1+Math.sin(u*3.3)*.45;al.bE=-.25+Math.sin(u*1.9+1)*.25;al.cE=-.7+Math.sin(u*2.4)*.35;al.cx=Math.sin(u*4)*.06;}
+ if(a.tel){const q=POSE[a.tel==='viva'&&a.senta?'vivaS':a.tel];al.bD=q.bD[0];al.cD=q.bD[1];al.yD=q.bD[2];al.cx=q.cx+Math.sin(u*2.1)*.02;}
  const w=(o,e,x)=>{o.rotation[e]+=(x-o.rotation[e])*k;};w(a.pE,'x',al.pE);w(a.pD,'x',al.pD);w(a.bE,'x',al.bE);w(a.bD,'x',al.bD);w(a.pE.dobra,'x',al.jE);w(a.pD.dobra,'x',al.jD);w(a.bE.dobra,'x',al.cE);w(a.bD.dobra,'x',al.cD);w(a.bE,'y',al.yE);w(a.bD,'y',al.yD);w(a.corpo,'x',al.inc);w(a.corpo,'z',al.bal);w(a.tronco,'y',-s*.16);a.corpo.position.y+=(al.y-a.corpo.position.y)*k;al.cy=a.ol;
  if(a.saia){w(a.saia,'x',a.senta?-1.38:0);a.saia.scale.set(1,a.senta?.8:1,a.senta?.62:1);}
  a.tronco.scale.set(1,1+Math.sin(u*1.7)*.008,1+Math.sin(u*1.7)*.02);a.cabeca.rotation.set(al.cx,al.cy,Math.sin(u*.7)*.03);
@@ -3217,7 +3312,7 @@ function modoLeve(b){leve=b;if(!R)return;R.setPixelRatio(leve?1:Math.min(deviceP
 function retrato(ap,fundo='#2c4a52',n=176){const s=new T.Scene();s.background=new T.Color(fundo);s.add(new T.HemisphereLight('#fff6e6','#8a6a50',.85));const d=new T.DirectionalLight('#ffe3b8',.9);d.position.set(-2,3,4);s.add(d);const b=boneco(ap);s.add(b.g);const e=(ap.alt||1)*1.06,c=new T.PerspectiveCamera(24,1,.1,20);c.position.set(.45,1.42*e,2.05);c.lookAt(0,1.32*e,0);
  const rt=new T.WebGLRenderTarget(n,n,{samples:4});rt.texture.encoding=T.sRGBEncoding;const sh=R.shadowMap.enabled;R.setRenderTarget(rt);R.render(s,c);const px=new Uint8Array(n*n*4);R.readRenderTargetPixels(rt,0,0,n,n,px);R.setRenderTarget(null);const k=document.createElement('canvas');k.width=k.height=n;const x=k.getContext('2d'),im=x.createImageData(n,n);for(let y=0;y<n;y++)im.data.set(px.subarray((n-1-y)*n*4,(n-y)*n*4),y*n*4);x.putImageData(im,0,0);rt.dispose();b.g.traverse(o=>o.isMesh&&o.geometry.dispose());return k.toDataURL();}
 const M=window.MUNDO={inicia(c,l,o={}){cv=c;lab=l;rapido=!!o.rapido;R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;R.physicallyCorrectLights=false;R.shadowMap.type=T.PCFSoftShadowMap;cam=new T.PerspectiveCamera(32,1,.5,120);modoLeve(!!o.leve);gestos();addEventListener('resize',mede);new ResizeObserver(mede).observe(cv);requestAnimationFrame(laco);},
- cena:poeCena,seco,clima,poe,tira,anda,vira,humor,foto,volta,foco,segue,corta,desloca,gira,olha:p=>{orb.po=orb.alvo.po=p;},zoom,marca,retrato,modoLeve,desenha:(dt=.016)=>{mede();desenha(dt);},corta2:()=>{corta();},
+ cena:poeCena,seco,clima,poe,tira,segura,anda,vira,humor,foto,volta,foco,segue,corta,desloca,gira,olha:p=>{orb.po=orb.alvo.po=p;},zoom,marca,retrato,modoLeve,desenha:(dt=.016)=>{mede();desenha(dt);},corta2:()=>{corta();},
  fala(id){for(const k in atores)atores[k].fala=k===id;},livre(b){rot.livre=b;document.body.classList.toggle('anda',!!b);if(!b)dirv.x=dirv.y=0;},dir(x,y){dirv.x=x;dirv.y=y;},perto(){const e=atores.eu;if(!e)return null;let m=1.7,b=null;alvos.forEach(a=>{const p=posAlvo(a),d=Math.hypot(p.x-e.g.position.x,p.z-e.g.position.z);if(d<m){m=d;b=a;}});return b;},usa(){const b=M.perto();if(b&&aoAlvo)aoAlvo(b.id);return !!b;},anel(x,z){anel.position.set(x,.03,z);anel.visible=true;anel.userData.v=1.2;},aoTocarChao(f){aoChao=f;},aoTocarAlvo(f){aoAlvo=f;},
  get nome(){return nome;},painel,atores,onde:id=>atores[id]&&atores[id].g.position,CAB:Object.keys(CAB),alcanca(x,z){const a=atores.eu.g.position,p=caminho(a.x,a.z,x,z).pop();return p?Math.hypot(p[0]-x,p[1]-z):Math.hypot(a.x-x,a.z-z);},set rapido(b){rapido=b;},info:()=>({calls:R.info.render.calls,tri:R.info.render.triangles,leve})};
 })();
@@ -3228,7 +3323,7 @@ const M=window.MUNDO={inicia(c,l,o={}){cv=c;lab=l;rapido=!!o.rapido;R=new T.WebG
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],W3=MUNDO,LET='ABCDE',copia=o=>JSON.parse(JSON.stringify(o));
 const teste=/[?&#]teste/.test(location.href);
 const CH='proximasenha';let D,S=null,run=null,rets={},capt=null,ultimo=null,J;
-const PREF={som:true,leg:true,letra:1,cont:false,leve:false};
+const PREF={som:true,leg:true,letra:1,cont:false,leve:false,radio:'calma',vol:1,vibra:true};
 const ajeita=s=>{if(!s.cks){s.cks={};if(s.ck)s.cks[s.ck.n]=s.ck;}delete s.ck;s.diarios=s.diarios||{};s.feitos=s.feitos||{};s.marcas=s.marcas||{};return s;};
 const vazio=()=>({v:1,pref:{...PREF},slots:[null,null,null]});
 let guarda=true;
@@ -3253,7 +3348,14 @@ function abre(html,cls){ui.className=cls;ui.innerHTML=html;ui.hidden=false;ui.sc
 function fecha(){ui.hidden=true;ui.innerHTML='';ui.className='';document.body.dataset.p='';W3.desloca(0,0);}
 const clica=(sel,raiz=ui)=>new Promise(r=>$$(sel,raiz).forEach(b=>b.addEventListener('click',()=>r(b),{once:true})));
 function alvoFoco(b){b&&b.focus({preventScroll:true});}
-async function painelFala(id,t){const q=quem(id);if(id!=='eu')ultimo=id;const outro=id==='eu'?(ultimo&&W3.atores[ultimo]?ultimo:null):'eu';
+let tel=null,tTel=0;const FONE='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 8c4-3 8-2 10 2l4 9c1 3 0 5-2 7l-4 3c3 7 8 12 15 15l3-4c2-2 4-3 7-2l9 4c4 2 5 6 2 10-3 5-8 7-14 6C24 54 10 40 6 20c-1-5 3-10 8-12Z" fill="currentColor"/></svg>',ONDAS='<i class="ondas" aria-hidden="true">'+'<b></b>'.repeat(7)+'</i>',VULTO='<svg class="vulto" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12"/><path d="M8 62c2-17 12-24 24-24s22 7 24 24Z"/></svg>';
+function vibra(p){if(D.pref.vibra&&!teste&&navigator.vibrate)try{navigator.vibrate(p);}catch(e){}}
+function relogioTel(){const b=$('#ligacao b');if(tel&&b)b.textContent=mmss(Math.floor((Date.now()-tel.t0)/1000));}
+function mostraTel(){const l=$('#ligacao');clearInterval(tTel);if(!tel){l.hidden=true;document.body.classList.remove('nalinha');return;}l.innerHTML=FONE+`<span>${esc(tel.viva?'Viva-voz':'Em ligação')}<small>${esc(tel.nome)}</small></span><b></b>`;l.hidden=false;document.body.classList.add('nalinha');relogioTel();tTel=setInterval(relogioTel,1000);}
+function desligaTel(mudo){if(!tel)return;const d=tel.dono;tel=null;mostraTel();W3.segura(d,null);SOM.linha(false);if(!mudo){SOM.ef('gancho');legenda('[fim da ligação]');}}
+async function vozLinha(t,id,cls,nome,sub){const q=id?quem(id):null;abre(`<div class="fala tel ${cls||''}" style="--p:${q?q.cor:'#2f5546'}"><div class="rosto">${q?`<img src="${ret(id)}" alt="">`:VULTO}${ONDAS}</div><div><h3>${esc(nome||(q?q.nome:tel?tel.nome:'Voz na linha'))}<small>${esc(sub||(q?q.cargo:''))}</small></h3><p>${tx(t)}</p></div><button class="seg" type="button">Continuar</button></div>`,'dial');}
+async function painelFala(id,t){if(tel&&id!=='eu'&&!W3.atores[id]){W3.foco([tel.dono]);SOM.ef('vozlinha');await vozLinha(t,id);await toqueSegue();return;}
+ const q=quem(id);if(id!=='eu')ultimo=id;const outro=id==='eu'?(ultimo&&W3.atores[ultimo]?ultimo:null):'eu';
  if(W3.atores[id]){if(outro&&W3.atores[outro]){const a=W3.onde(id),b=W3.onde(outro);if(Math.hypot(a.x-b.x,a.z-b.z)<6){W3.vira(id,outro);W3.vira(outro,id);W3.foco([id,outro]);}else W3.foco([id]);}else W3.foco([id]);W3.fala(id);}
  abre(`<div class="fala" style="--p:${q.cor}"><img src="${ret(id)}" alt=""><div><h3>${esc(q.nome)}<small>${esc(q===ELENCO.anselmo&&run&&run.n>8?'Caixa aposentado':q.cargo)}</small></h3><p>${tx(t)}</p></div><button class="seg" type="button">Continuar</button></div>`,'dial');await toqueSegue();W3.fala(null);}
 async function painelNarra(t){abre(`<div class="fala narra"><p>${tx(t)}</p><button class="seg" type="button">Continuar</button></div>`,'dial');await toqueSegue();}
@@ -3287,18 +3389,26 @@ async function q(id,cons={},o={}){const Q=QUESTOES[id],ja=[],foto=o.semCena?null
   abre(`<div class="folha">${explica(Q,i,true)}<div class="pe"><button type="button" class="ok">Continuar</button></div></div>`,'result');await clica('.ok');fecha();
   if(ok&&o.dOk)decide(o.dOk);if(!ok&&o.dX)decide(o.dX);
   if(!run.arts.includes(Q.art))run.arts.push(Q.art);barra();return ok;}}
-async function rebobina(f,base){fecha();SOM.ef('fita');const r=$('#rebob');$('#rebn').textContent=senhaAtual;r.hidden=false;legenda('[a máquina antiga cospe a mesma senha]');const n=run.fitas-1,p=run.prim;await espera(teste?0:750);if(f)W3.volta(f);run=copia(base);run.fitas=n;run.prim=p;run.volt=(base.volt||0)+(run.usou=1);if(S.cks[run.n])S.cks[run.n].fitas=n;grava();barra();await espera(teste?0:550);r.hidden=true;if(f)W3.foco(ultimo&&W3.atores[ultimo]?[ultimo,'eu']:['eu']);}
+async function rebobina(f,base){SOM.campainha(false);fecha();SOM.ef('fita');const r=$('#rebob');$('#rebn').textContent=senhaAtual;r.hidden=false;legenda('[a máquina antiga cospe a mesma senha]');const n=run.fitas-1,p=run.prim;await espera(teste?0:750);if(f)W3.volta(f);run=copia(base);run.fitas=n;run.prim=p;run.volt=(base.volt||0)+(run.usou=1);if(S.cks[run.n])S.cks[run.n].fitas=n;grava();barra();await espera(teste?0:550);r.hidden=true;if(f)W3.foco(ultimo&&W3.atores[ultimo]?[ultimo,'eu']:['eu']);}
 let senhaAtual='012';
 const espera=ms=>new Promise(r=>ms?setTimeout(r,ms):r());
 function decide(t){run.dec.push([run.hora,t]);}
 
 /* ---------- API da história ---------- */
 J={
- async lugar(n,h,hora,o={}){const v=$('#veu');W3.seco(!!o.seco);SOM.chuva(!o.seco);if(!teste){v.classList.add('on');await espera(420);}fecha();objetivo('');W3.livre(false);W3.cena(n,h);Object.keys(W3.atores).forEach(a=>W3.tira(a));ambiente(n.replace(/\d/,''));if(hora)run.hora=hora;run.luz=h;barra();ultimo=null;if(!teste){setTimeout(()=>v.classList.remove('on'),160);}legenda(o.seco?'[ventilador, vozes baixas, música calma]':'[chuva no telhado, ventilador, música calma]');},
+ async lugar(n,h,hora,o={}){desligaTel(true);SOM.campainha(false);const v=$('#veu');W3.seco(!!o.seco);SOM.chuva(!o.seco);if(!teste){v.classList.add('on');await espera(420);}fecha();objetivo('');W3.livre(false);W3.cena(n,h);Object.keys(W3.atores).forEach(a=>W3.tira(a));ambiente(n.replace(/\d/,''));if(hora)run.hora=hora;run.luz=h;barra();ultimo=null;if(!teste){setTimeout(()=>v.classList.remove('on'),160);}legenda(o.seco?'[ventilador, vozes baixas]':'[chuva no telhado, ventilador]');},
  painel(a,b){W3.painel(a,b);},chama(a,b){senhaAtual=a;W3.painel(a,b);SOM.ef('senha');legenda('[duas notas: senha '+a+', '+b+']');},
  tira:id=>W3.tira(id),poe(id,x,z,g,o){W3.poe(id,quem(id).ap,x,z,g,o);},poeM(k,v){run.marcas[k]=v;},m:k=>run.marcas[k],
  anda:(id,x,z)=>W3.anda(id,x,z),vira:W3.vira,humor:W3.humor,ef,decide,
  async titulo(a,b,c){W3.segue('eu');W3.corta();abre(`<div class="tit"><small>${esc(a)}</small><h2>${esc(b)}</h2><p>${esc(c)}</p><button class="seg" type="button">Continuar</button></div>`,'cartao');alvoFoco($('.seg'));await clica('.seg');fecha();},
+ /* o telefone toca e quem joga atende; dono é quem segura o aparelho */
+ async toca(dono,o={}){W3.foco([dono]);W3.fala(null);const n=o.nome||'Número não identificado';legenda(o.disca?'[tom de discagem]':'[telefone tocando]');if(o.disca)SOM.ef('disca');else{SOM.campainha(true);vibra([350,180,350,900,350,180,350]);}
+  abre(`<div class="tit toque${o.disca?' disca':''}"><i class="apar">${FONE}</i><small>${o.disca?'Chamando':'Telefone tocando'}</small><h2>${esc(n)}</h2>${o.txt?`<p>${tx(o.txt)}</p>`:''}<button class="seg atende" type="button">${o.recusa?'Não atender':o.disca?'Esperar atender':dono==='eu'?'Atender':esc(quem(dono).nome)+' atende'}</button></div>`,'cartao');alvoFoco($('.seg'));await clica('.seg');
+  SOM.campainha(false);vibra(0);$('#leg').hidden=true;fecha();if(o.recusa)return;tel={dono,nome:n,viva:o.viva,t0:Date.now()};W3.segura(dono,o.viva?'viva':'fone');SOM.linha(true);mostraTel();if(!teste)await espera(500);},
+ async voz(t,id){W3.foco([tel?tel.dono:'eu']);SOM.ef('vozlinha');await vozLinha(t,id);await toqueSegue();fecha();},
+ passa(s){if(tel){tel.t0-=s*1000;relogioTel();}},desliga(){desligaTel();},
+ /* entra em cena já com a ligação aberta */
+ naLinha(dono,o={}){tel={dono,nome:o.nome||'Número não identificado',viva:o.viva,t0:Date.now()-(o.seg||0)*1000};W3.segura(dono,o.viva?'viva':'fone');SOM.linha(true);mostraTel();},
  async fala(id,t){await painelFala(id,t);fecha();},async narra(t){await painelNarra(t);fecha();},
  pista(t,d){if(run.pistas.some(p=>p[0]===t))return;run.pistas.push([t,d,run.hora]);SOM.ef('pista');aviso('<span class="mais">Bloco: '+esc(t)+'</span>');barra();},
  async humana(id,ctx,per,ops,marca){if(W3.atores[id]&&W3.atores.eu)W3.foco([id,'eu']);abre(`<div class="folha"><div class="cab hum"><b>Escolha humana</b><span class="selo">Sem certo ou errado</span></div><p class="en">${tx(ctx)}</p><p class="per">${tx(per)}</p><div class="ops">${ops.map((o,i)=>`<button type="button" class="op h" data-i="${i}"><span>${tx(o.t)}</span></button>`).join('')}</div></div>`,'humana');
@@ -3319,7 +3429,7 @@ J={
  final(id){run.final=id;(S.finais=S.finais||{})[id]=1;decide('Final: '+FINAIS[id].nome+'.');},marcas:()=>({...S.marcas,[run.n]:run.marcas}),
  antes:(n,k)=>(S.marcas[n]||{})[k],
  certa:(...ids)=>ids.every(i=>run.ult[i]===QUESTOES[i].g),
- q,fim(t){run.mud=t;}
+ q,fim(t){desligaTel(true);run.mud=t;}
 };
 let tL;function legenda(t){const l=$('#leg');if(!D.pref.leg){l.hidden=true;return;}l.textContent=t;l.hidden=false;clearTimeout(tL);tL=setTimeout(()=>l.hidden=true,4200);}
 function falha(e){console.error(e);window.ERRO=String(e&&e.stack||e);abre('<div class="tit"><h2>Algo travou</h2><p>Seu progresso até o começo desta cena está salvo.</p><button class="ok" type="button" onclick="location.reload()">Recarregar</button></div>','cartao');}
@@ -3425,9 +3535,17 @@ function htmlPainel(){const {R,ok,fr,re}=dados();if(!R.length)return '<p>Ainda n
 function ligaPainel(){$$('[data-tre]',TL).forEach(b=>b.onclick=()=>telaTreino({ass:b.dataset.tre}));}
 function telaPainel(){tela(`<h1>Painel</h1><p class="nota">Conta sempre a sua primeira resposta de cada questão. Jogar de novo não muda este número, mas muda o que você sabe.</p>${htmlPainel()}<div class="pe"><button type="button" class="ok" id="vol">Voltar</button></div>`);ligaPainel();$('#vol').onclick=telaInicioJogo;}
 function telaCaderno(){tela(`<h1>Bloco de notas</h1>${run.pistas.length?`<ul class="pistas">${run.pistas.map(p=>`<li><i>${esc(p[2])}</i><b>${esc(p[0])}</b><span>${tx(p[1])}</span></li>`).join('')}</ul>`:'<p>Ainda em branco. Toque nas coisas e converse.</p>'}<div class="pe"><button type="button" class="ok" data-f>Fechar</button></div>`);return espFecha();}
-function aplica(){const p=D.pref;document.documentElement.style.fontSize=[16,18,21][p.letra]+'px';document.body.classList.toggle('cont',p.cont);SOM.liga(p.som);$('#bsom').setAttribute('aria-pressed',p.som);$('#bsom').setAttribute('aria-label',p.som?'Desligar som':'Ligar som');}
-function telaPref(){const p=D.pref,l=(k,t,d)=>`<label class="chave"><input type="checkbox" data-c="${k}" ${p[k]?'checked':''}><span><b>${t}</b><small>${d}</small></span></label>`;tela(`<h1>Ajustes</h1>${l('som','Som','Ventilador, chuva, música e avisos')}${l('leg','Legendas de som','Escreve na tela o que está tocando')}${l('cont','Mais contraste','Letras e bordas mais fortes')}${l('leve','Modo leve','Para tablet ou celular mais lento')}<fieldset><legend>Tamanho da letra</legend><div class="sw">${['Normal','Grande','Maior'].map((t,i)=>`<button type="button" class="txt" data-l="${i}" aria-pressed="${p.letra===i}">${t}</button>`).join('')}</div></fieldset><h2>Como jogar</h2><p>Toque no chão para andar. Toque em uma marca ou pessoa para interagir. Arraste um dedo para girar. Use dois dedos para girar e aproximar. No teclado, ande com as setas e aperte E para ver ou falar.</p><div class="pe"><button type="button" class="ok" data-f>Pronto</button>${run?'<button type="button" class="ok sec" data-s>Sair para o início</button>':''}</div>`);
- $$('[data-c]',TL).forEach(c=>c.onchange=()=>{p[c.dataset.c]=c.checked;if(c.dataset.c==='leve')W3.modoLeve(c.checked);aplica();grava();});$$('[data-l]',TL).forEach(b=>b.onclick=()=>{p.letra=+b.dataset.l;$$('[data-l]',TL).forEach(x=>x.setAttribute('aria-pressed',x===b));aplica();grava();});const s=$('[data-s]',TL);if(s)s.onclick=()=>{grava();location.reload();};return espFecha();}
+/* Rádio: a voz só lê questões já respondidas e se cala quando há uma questão na tela, para não soprar a resposta. */
+const limpo=h=>{const d=document.createElement('p');d.innerHTML=tx(h);return d.textContent.replace(/\s+/g,' ').trim();};let filaR=[],ultR=null,donoR=null;
+const RLEI={texto(){if(!S)return'';if(donoR!==S){donoR=S;filaR=[];}if(!filaR.length){const L=Object.keys(S.prim).filter(i=>QUESTOES[i]&&QUESTOES[i].f&&!QUESTOES[i].conta),er=i=>S.prim[i]!==QUESTOES[i].g;filaR=[...mistura(L.filter(er)),...mistura(L.filter(i=>!er(i)))];}ultR=filaR.shift()||null;const q=QUESTOES[ultR];return q?limpo([q.mat+'.',q.tema?q.tema.replace(/[.?!]?$/,m=>m||'.'):'',q.p&&q.p[q.g]||'','Para guardar: '+q.f].filter(Boolean).join(' ')):'';},falhou(){aviso('<span>A voz deste aparelho não funcionou. As músicas funcionam.</span>',5000);},volta(){if(ultR)filaR.unshift(ultR);ultR=null;},pausa:()=>!S||!!PV||ui.className==='quest'&&!ui.hidden||!!$('#tela:not([hidden]) .op')||!!$('#tela:not([hidden]) [data-o]')};
+function telaRadio(){const p=D.pref,E=RADIO.EST;tela(`<h1>Rádio da Praça</h1><p>Escolha o que toca enquanto você estuda. Funciona sem internet.</p><div class="estac" role="radiogroup" aria-label="Estações">${Object.keys(E).map(k=>`<button type="button" role="radio" data-e="${k}" aria-checked="${p.radio===k}"><b>${esc(E[k].nome)}</b><small>${esc(E[k].d)}</small></button>`).join('')}</div><p class="nota" id="rav" role="status"></p><fieldset><legend>Volume da rádio</legend><div class="sw">${['Baixo','Médio','Alto'].map((t,i)=>`<button type="button" class="txt" data-v="${i}" aria-pressed="${p.vol===i}">${t}</button>`).join('')}</div></fieldset><div class="pe"><button type="button" class="ok" data-f>Pronto</button></div>`);
+ const av=()=>{const n=S?Object.keys(S.prim).filter(i=>QUESTOES[i]&&!QUESTOES[i].conta).length:0;$('#rav').textContent=p.radio!=='lei'?'':!RADIO.voz()?'Este aparelho não tem voz em português instalada. As músicas funcionam assim mesmo.':!n?'A voz começa depois que você responder a primeira questão.':'A voz faz silêncio quando há uma questão na tela, para não soprar a resposta.';};av();
+ const muda=()=>{if(!p.som)p.som=true;aplica();SOM.ini();grava();av();};
+ $$('[data-e]',TL).forEach(b=>b.onclick=()=>{p.radio=b.dataset.e;$$('[data-e]',TL).forEach(x=>x.setAttribute('aria-checked',x===b));muda();legenda('['+RADIO.EST[p.radio].nome.toLowerCase()+']');});$$('[data-v]',TL).forEach(b=>b.onclick=()=>{p.vol=+b.dataset.v;$$('[data-v]',TL).forEach(x=>x.setAttribute('aria-pressed',x===b));muda();});
+ return espFecha();}
+function aplica(){const p=D.pref;SOM.radio(p.radio,p.vol,RLEI);document.documentElement.style.fontSize=[16,18,21][p.letra]+'px';document.body.classList.toggle('cont',p.cont);SOM.liga(p.som);$('#bsom').setAttribute('aria-pressed',p.som);$('#bsom').setAttribute('aria-label',p.som?'Desligar som':'Ligar som');}
+function telaPref(){const p=D.pref,l=(k,t,d)=>`<label class="chave"><input type="checkbox" data-c="${k}" ${p[k]?'checked':''}><span><b>${t}</b><small>${d}</small></span></label>`;tela(`<h1>Ajustes</h1>${l('som','Som','Ventilador, chuva, música e avisos')}${l('vibra','Vibrar','Quando o telefone toca')}${l('leg','Legendas de som','Escreve na tela o que está tocando')}${l('cont','Mais contraste','Letras e bordas mais fortes')}${l('leve','Modo leve','Para tablet ou celular mais lento')}<fieldset><legend>Tamanho da letra</legend><div class="sw">${['Normal','Grande','Maior'].map((t,i)=>`<button type="button" class="txt" data-l="${i}" aria-pressed="${p.letra===i}">${t}</button>`).join('')}</div></fieldset><h2>Como jogar</h2><p>Toque no chão para andar. Toque em uma marca ou pessoa para interagir. Arraste um dedo para girar. Use dois dedos para girar e aproximar. No teclado, ande com as setas e aperte E para ver ou falar.</p><div class="pe"><button type="button" class="ok" data-f>Pronto</button><button type="button" class="ok sec" data-rd>Rádio</button>${run?'<button type="button" class="ok sec" data-s>Sair para o início</button>':''}</div><p class="nota">Versão de ${VERSAO.slice(0,16)}</p>`);
+ $$('[data-c]',TL).forEach(c=>c.onchange=()=>{p[c.dataset.c]=c.checked;if(c.dataset.c==='leve')W3.modoLeve(c.checked);aplica();grava();});$$('[data-l]',TL).forEach(b=>b.onclick=()=>{p.letra=+b.dataset.l;$$('[data-l]',TL).forEach(x=>x.setAttribute('aria-pressed',x===b));aplica();grava();});$('[data-rd]',TL).onclick=()=>{const antes=fechaTela;telaRadio().then(telaPref).then(()=>antes&&antes());};const s=$('[data-s]',TL);if(s)s.onclick=()=>{grava();location.reload();};return espFecha();}
 function telaCopia(){grava();const j=JSON.stringify(D);tela(`<h1>Cópia do progresso</h1><p>Guarde um arquivo para não perder o jogo se trocar de aparelho ou limpar o navegador.</p><div class="pe"><button type="button" class="ok" id="bx">Guardar arquivo</button><button type="button" class="ok sec" id="cp">Copiar texto</button></div><h2>Trazer uma cópia</h2><p>Isso troca os três espaços deste aparelho.</p><input type="file" id="arq" accept=".json,application/json,text/plain" aria-label="Escolher arquivo da cópia"><label class="campo">Ou cole o texto aqui<textarea id="col" rows="3"></textarea></label><button type="button" class="ok sec" id="tr">Trazer o texto colado</button><p id="rs" role="status"></p><div class="pe"><button type="button" class="ok sec" data-f>Voltar</button></div>`);
  const r=t=>$('#rs').textContent=t,poe=t=>{let d;try{d=JSON.parse(t);}catch(e){}if(!valido(d)){r('Esse texto não é uma cópia deste jogo. Nada foi trocado.');return;}d.slots.forEach((s,i)=>{if(s){s.i=i;s.nome=s.nome.slice(0,18);s.pron=[0,1,2].includes(s.pron)?s.pron:0;s.ap=limpaAp(s.ap);ajeita(s);}});D={v:1,pref:{...PREF,...d.pref},slots:d.slots};if(S)S=D.slots[S.i];grava();aplica();r('Cópia trazida.');if(!S){fechaTela=null;setTimeout(telaInicio,teste?0:700);}};
  $('#bx').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='proxima-senha-'+dia()+'.json';a.click();r('Arquivo guardado na pasta de downloads.');};$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(j);r('Texto copiado.');}catch(e){$('#col').value=j;$('#col').select();r('Selecione e copie o texto do quadro acima.');}};$('#arq').onchange=e=>{const f=e.target.files[0];f&&f.text().then(poe);};$('#tr').onclick=()=>poe($('#col').value);return espFecha();}
@@ -3446,15 +3564,22 @@ document.addEventListener('keyup',e=>{const k=tecla(e);if(pres.delete(k))doTec()
 {const P=$('#pad');let pid=null;const mv=e=>{const r=P.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=1-(e.clientY-r.top)/r.height*2,m=Math.hypot(x,y);if(m<.14)return poeDir(0,0);const a=Math.round(Math.atan2(y,x)/(Math.PI/4))*Math.PI/4;poeDir(Math.cos(a),Math.sin(a));};
 const fimP=e=>{if(e.pointerId!==pid)return;pid=null;poeDir(0,0);};P.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;P.setPointerCapture(pid);mv(e);});P.addEventListener('pointermove',e=>{if(e.pointerId===pid)mv(e);});['pointerup','pointercancel','lostpointercapture'].forEach(n=>P.addEventListener(n,fimP));P.addEventListener('contextmenu',e=>e.preventDefault());
 $('#usar').onclick=()=>{if(!W3.usa())aviso('<span>Chegue mais perto de alguém ou de uma marca</span>');};}
-$('#bcad').onclick=()=>TL.hidden&&run&&telaCaderno();$('#bmenu').onclick=()=>TL.hidden&&telaPref();$('#bsom').onclick=()=>{D.pref.som=!D.pref.som;aplica();grava();};
+$('#bcad').onclick=()=>TL.hidden&&run&&telaCaderno();$('#bmenu').onclick=()=>TL.hidden&&telaPref();$('#brad').onclick=()=>TL.hidden&&telaRadio();$('#bsom').onclick=()=>{D.pref.som=!D.pref.som;aplica();grava();};
 $('#gE').onclick=()=>W3.gira(.4);$('#gD').onclick=()=>W3.gira(-.4);$('#zM').onclick=()=>W3.zoom(.82);$('#zN').onclick=()=>W3.zoom(1.2);
 addEventListener('resize',()=>{if(!ui.hidden){const f=/quest|humana|result/.test(ui.className);W3.desloca(f&&largo()?.23:0,f?(largo()?0:Math.min(innerWidth<=480?.37:.3,ui.offsetHeight/innerHeight/2)):.055,f&&!largo()?1.7:1);}});
 le();leReais();try{W3.inicia($('#cv'),$('#marcas'),{leve:D.pref.leve,rapido:teste});}catch(e){document.body.innerHTML='<p style="padding:24px;font:18px sans-serif">Este navegador não conseguiu abrir o 3D. Tente pelo Chrome atualizado.</p>';throw e;}
 W3.aoLento=()=>{if(D.pref.leve)return;D.pref.leve=true;W3.modoLeve(true);grava();aviso('<span class="mais">Modo leve ligado para o jogo ficar mais fluido</span>',4000);};
+/* versão nova: com internet, compara com versao.txt; o aviso só aparece nas telas de início, nunca no meio de uma cena */
+const VERSAO='25/12/2026 16:42 4ef3af10';let nova='';
+async function veVersao(){if(!/^https?:$/.test(location.protocol)||!navigator.onLine)return;try{const r=await fetch('versao.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(/^\d\d\/\d\d\/\d{4} \d\d:\d\d [0-9a-f]{8}$/.test(v)&&v!==VERSAO){nova=v;mostraNova();}}catch(e){}}
+function mostraNova(){if(!nova||run||PV||$('#novav')||TL.hidden||!$('.slots,.pls'))return;const d=document.createElement('div');d.id='novav';d.innerHTML='<span><b>Chegou uma versão nova do jogo</b>Seu progresso continua salvo.</span><button type="button" class="ok">Atualizar</button>';document.body.append(d);
+ $('button',d).onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='Baixando…';try{const r=await fetch('proxima-senha.html',{cache:'reload'});if(!r.ok)throw 0;await r.blob();location.reload();}catch(x){b.disabled=false;b.textContent='Tentar de novo';}};}
+setInterval(()=>{const d=$('#novav');if(d&&(run||PV))d.remove();else mostraNova();},1500);
+veVersao();document.addEventListener('visibilitychange',()=>{if(!document.hidden)veVersao();});
 aplica();telaInicio();
 /* Aplicativo: só pelo site. No arquivo baixado, não há o que instalar. */
 if(location.protocol==='https:'||/[?&]app\b/.test(location.search)){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;if($('#tela .slots')&&!$('[data-a=inst]'))telaInicio();});addEventListener('appinstalled',()=>{INST=null;const b=$('[data-a=inst]');if(b)b.remove();});}
-if(teste)window.PSENHA={leReais,telaRedacao,set rel(n){PV&&(PV.resta=n);},get run(){return run;},get S(){return S;},get D(){return D;},dia,tx};
+if(teste)window.PSENHA={leReais,telaRedacao,set rel(n){PV&&(PV.resta=n);},get run(){return run;},get S(){return S;},get D(){return D;},dia,tx,j:J,get tel(){return tel;}};
 })();
 </script>
 </body></html>

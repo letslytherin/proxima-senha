@@ -79,13 +79,18 @@ async j=>{
  await j.titulo('16:00','No ar','A rádio veio à praça');
  await j.fala('gilda','Boa tarde, Poço das Acácias! Estamos ao vivo da praça, com {nome}, do banco. Explique para a Rosa, que está aqui e vende caldo de cana: por que tudo subiu?');
  await j.narra('Você fala da procura, do frete, da chuva que faltou e dos juros que esfriam a compra. Usa a palavra “tomate” quatro vezes. Rosa concorda com a cabeça.');
- await j.fala('gilda','Tem ouvinte na linha. Pergunta se criptomoeda é dinheiro oficial, igual ao real.');
+ await j.fala('gilda','Tem ouvinte na linha!');
+ await j.toca('gilda',{nome:'Ouvinte na linha',viva:true,txt:'Gilda encosta o telefone no microfone.'});
+ await j.voz('Boa tarde, Gilda! Quero saber: criptomoeda é dinheiro oficial, igual ao real?');
  await j.q('e9q4',{ok:async()=>{await j.fala('naira','Perfeito! Quer dizer… silêncio, estou no ar.');},x:async()=>{await j.fala('teodora','Com licença, microfone. A lei separa as duas coisas, meu filho.');}},{marca:'cripto'});
- await j.fala('gilda','Última. O ouvinte quer saber quanto vai estar o preço do feijão em dezembro.');
+ await j.fala('gilda','Última pergunta, meu ouvinte.');
+ await j.voz('E o feijão? Quanto vai estar o preço em dezembro?');
  await j.humana('gilda','O silêncio no rádio dura mais do que os outros silêncios. A cidade inteira está ouvindo. Você não sabe a resposta. Ninguém sabe.','O que você diz?',[
   {t:'“Não sei. Volto na quarta com o que se pode saber.”',m:'naosei',d:'Disse ao vivo que não sabia uma resposta.',ef:{conf:3,cfm:4},faz:async()=>{await j.narra('Um segundo. Dois. Rosa bate palma, sozinha. Depois Damião. Gilda sorri com o microfone.');}},
   {t:'Dar um palpite com firmeza, para a rádio não ficar muda.',m:'chute',d:'Dei um palpite ao vivo como se fosse certeza.',ef:{cfm:-5,rst:3,conf:-2},faz:async()=>{await j.narra('A frase sai bonita. Damião anota o número na mão. Você queria que ele não tivesse anotado.');}},
   {t:'Passar o microfone a Teodora, que estuda o assunto há anos.',m:'teodora',d:'Passei a pergunta a Teodora no meio do programa.',ef:{conf:5},faz:async()=>{await j.fala('teodora','Ninguém sabe, meu caro. Quem disser que sabe está vendendo alguma coisa.');}}],'radio');
+ await j.voz(j.m('radio')==='chute'?'Anotei o número aqui. Obrigado!':'Gostei. Obrigado pela sinceridade!');
+ j.desliga();
 },
 async j=>{
  const r=j.m('radio');
