@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a31"/><stop offset="1" stop-color="#3f7060"/></linearGradient>
+<clipPath id="c"><rect width="512" height="512" rx="RAIO"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="512" height="512" fill="url(#ceu)"/>
+<circle cx="256" cy="262" r="196" fill="#eab54d"/>
+<path d="M0 420Q130 352 256 398T512 376V512H0Z" fill="#a34a2c"/><path d="M0 462Q150 408 300 446T512 432V512H0Z" fill="#7f3620"/>
+<g transform="rotate(-7 256 256)">
+<path d="M158 100H354V384L329.500 408 305 384 280.500 408 256 384 231.500 408 207 384 182.500 408 158 384Z" fill="#14261f" opacity=".28" transform="translate(9 12)"/>
+<path d="M158 100H354V384L329.500 408 305 384 280.500 408 256 384 231.500 408 207 384 182.500 408 158 384Z" fill="#fdf8ec"/>
+<path d="M158 100H354V160H158Z" fill="#a34a2c"/>
+<path d="M200 130H296M272 112L298 130 272 148" fill="none" stroke="#fdf8ec" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="#24443a" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"><rect x="189" y="198" width="52" height="98" rx="26"/><path d="M282 214L304 198V296"/></g>
+<path d="M194 340H318" stroke="#d8cdb0" stroke-width="13" stroke-linecap="round"/>
+</g></g></svg>

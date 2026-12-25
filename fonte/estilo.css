@@ -63,3 +63,5 @@ body.anda.jogando #pad,body.anda.jogando #usar{display:block}.alvo.perto{z-index
 @media(max-width:480px){.fala{padding:12px 20px 8px}.fala>div{padding-left:11px}#fitas{font-size:.78rem}}
 body[data-p=folha] #leg{display:none}.dica small{display:block;font-weight:400;line-height:1.1}.dica{line-height:1.2}.quest .pe{flex-wrap:wrap}@media(max-width:480px){body[data-p=folha] #aviso{top:104px}body[data-p=folha] #aviso span{font-size:.78rem;padding:3px 8px}}
 .linha i{background:#e3dccb}
+/* Tela inicial inteira com o tablet deitado */
+@media(orientation:landscape) and (max-height:720px){.capa h1{font-size:2.3rem;margin:0 0 4px}.capa p{margin:4px 0}.capa .avisoed{padding:5px 10px}.capa .slots{gap:6px;margin:6px 0}.capa .slot{padding:6px 14px;min-height:48px}.capa .pe{gap:6px;margin-top:6px}}
