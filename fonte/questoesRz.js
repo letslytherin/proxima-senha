@@ -53,7 +53,7 @@ x21:Q(B,'17','Autorregulação bancária','teodora','A regra que os bancos assin
  'Sobre a autorregulação bancária da Febraban, é correto afirmar que',
  ['substitui o Código de Defesa do Consumidor.','é uma lei aprovada pelo Congresso.','é fiscalizada pela CVM.','vale só para bancos públicos.','soma-se às leis, e a adesão aos normativos é voluntária.'],4,
  ['O código diz que as práticas devem seguir o Código do Consumidor. Não o substitui.','São normas criadas pelo próprio setor.','O sistema tem Conselho e Diretoria próprios.','Podem aderir bancos públicos e privados.','Os bancos signatários se comprometem com regras além das leis e podem sofrer sanção se as descumprirem.'],
- 'Autorregulação: o setor cria regra para si, além da lei.','“Voluntária” é a entrada. Depois de assinar, o banco tem de cumprir.','Código de Conduta Ética e Autorregulação Bancária, introdução e art. 75','https://www.autorregulacaobancaria.com.br/pagina/17/16/pt-br/normativos','“Auto” quer dizer “por si mesmo”.',
+ 'Autorregulação: o setor cria regra para si, além da lei.','O código vale para todo banco associado à Febraban. Voluntária é a adesão aos normativos. Depois de aderir, o banco tem de cumprir.','Código de Conduta Ética e Autorregulação Bancária, introdução e arts. 37, 75 e 76','https://www.autorregulacaobancaria.com.br/pagina/17/16/pt-br/normativos','“Auto” quer dizer “por si mesmo”.',
  {obs:'O Normativo SARB 27/2023 reuniu vários normativos antigos de relacionamento com o consumidor, que foram revogados. Apostila de 2022 pode citar números velhos.'}),
 x22:Q(B,'8','Câmbio','anselmo','Quem decide o preço do dólar',
  'Em um regime de câmbio flutuante, a taxa de câmbio',

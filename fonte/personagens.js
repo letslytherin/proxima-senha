@@ -118,6 +118,8 @@ window.GLOSSARIO={
 'dado sensível':'Informação que pode gerar discriminação, como saúde, religião, política ou biometria.',
 'Libras':'Língua Brasileira de Sinais.',
 'taxa de conversão':'De cada cem pessoas que chegaram, quantas fizeram o que se esperava.',
+'franquia':'No seguro, é a parte do prejuízo que fica com o segurado. A seguradora paga o que passar dela.',
+'Fundo Garantidor de Créditos':'FGC. Fundo mantido pelos bancos que devolve parte do dinheiro do cliente se um banco quebrar.',
 'governança':'O modo como uma empresa é dirigida, controlada e presta contas.',
 'unidade':'No computador, o lugar de guardar arquivos, como o disco C: ou um pen drive.'
 };
